@@ -1,0 +1,26 @@
+export const EXERCISE_GROUPS = Object.freeze([
+  Object.freeze({
+    id: "addition-subtraction",
+    exerciseTypes: Object.freeze(["addition", "subtraction"]),
+  }),
+  Object.freeze({
+    id: "multiplication-division",
+    exerciseTypes: Object.freeze(["multiplication", "division"]),
+  }),
+  Object.freeze({
+    id: "fractions",
+    exerciseTypes: Object.freeze([
+      "fraction",
+      "shape-fraction",
+      "colored-fraction",
+      "object-fraction",
+    ]),
+  }),
+]);
+
+export function getSelectedExerciseTypes(selectedExerciseTypes) {
+  const selected = new Set(selectedExerciseTypes);
+  return EXERCISE_GROUPS.flatMap((group) =>
+    group.exerciseTypes.filter((exerciseType) => selected.has(exerciseType)),
+  );
+}
