@@ -14,7 +14,16 @@ const storageKeys = {
   leaderboards: "math-sprout.leaderboards",
 };
 
-const operationKeys = ["fraction", "addition", "subtraction", "multiplication", "division"];
+const operationKeys = [
+  "fraction",
+  "shape-fraction",
+  "colored-fraction",
+  "object-fraction",
+  "addition",
+  "subtraction",
+  "multiplication",
+  "division",
+];
 const tableNumbers = Array.from({ length: 12 }, (_, index) => index + 1);
 const emptyLeaderboards = () => ({ "time-limit": [], "exercise-count": [] });
 

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  isShapeFractionCorrect,
   operations,
+  parseFractionAnswer,
   randomChoice,
   randomNumber,
   randomNumberBetween,
@@ -21,6 +23,43 @@ describe("random helpers", () => {
 });
 
 describe("exercise operations", () => {
+  it("generates proper fractions of whole numbers with exact answers", () => {
+    expect(operations.fraction.calculate(3, 4, 12)).toBe(9);
+    expect(operations.fraction.calculate(2, 8, 24)).toBe(6);
+    expect(operations.fraction.formatQuestion(3, 4, 12)).toBe("What is 3/4 of 12?");
+
+    const numbers = operations.fraction.makeNumbers({}, () => 0.999);
+    expect(numbers).toEqual([9, 10, 100]);
+    expect(operations.fraction.calculate(...numbers)).toBe(90);
+
+    const lowNumbers = operations.fraction.makeNumbers({}, () => 0);
+    expect(lowNumbers).toEqual([1, 2, 2]);
+    expect(operations.fraction.calculate(...lowNumbers)).toBe(1);
+  });
+
+  it("generates proper shape fractions and validates both selected and total parts", () => {
+    const numbers = operations["shape-fraction"].makeNumbers({}, () => 0.999);
+    expect(numbers).toEqual([9, 10]);
+
+    const lowNumbers = operations["shape-fraction"].makeNumbers({}, () => 0);
+    expect(lowNumbers).toEqual([1, 2]);
+
+    expect(isShapeFractionCorrect(3, 4, 3, 4)).toBe(true);
+    expect(isShapeFractionCorrect(2, 4, 3, 4)).toBe(false);
+    expect(isShapeFractionCorrect(3, 3, 3, 4)).toBe(false);
+  });
+
+  it("generates colored-shape fractions and parses exact numerator and denominator answers", () => {
+    expect(operations["colored-fraction"].makeNumbers({}, () => 0)).toEqual([1, 2]);
+    expect(operations["colored-fraction"].makeNumbers({}, () => 0.999)).toEqual([9, 10]);
+
+    expect(parseFractionAnswer("3", "6")).toBe("3/6");
+    expect(parseFractionAnswer("1", "2")).not.toBe(parseFractionAnswer("3", "6"));
+    expect(parseFractionAnswer("", "6")).toBeNull();
+    expect(parseFractionAnswer("3.5", "6")).toBeNull();
+    expect(parseFractionAnswer("3", "0")).toBeNull();
+  });
+
   it("keeps addition operands within their limits and the sum under maxResult", () => {
     const numbers = operations.addition.makeNumbers(
       { maxResult: 20, maxLeft: 10, maxRight: 10 },

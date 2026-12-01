@@ -22,9 +22,9 @@ describe("session results helpers", () => {
     expect(getAverageExerciseTime([])).toBe(0);
   });
 
-  it("adds the answer prompt to equations but preserves fraction instructions", () => {
-    expect(formatResultQuestion("4 + 3", 7)).toBe("4 + 3 = ?");
-    expect(formatResultQuestion("Color 3/4 of the objects.", "9/12"))
-      .toBe("Color 3/4 of the objects.");
+  it("adds a missing answer prompt without duplicating question punctuation", () => {
+    expect(formatResultQuestion("4 + 3")).toBe("4 + 3 = ?");
+    expect(formatResultQuestion("Color 3/4 of the shape."))
+      .toBe("Color 3/4 of the shape.");
   });
 });

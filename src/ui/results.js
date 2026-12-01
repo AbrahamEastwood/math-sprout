@@ -7,8 +7,8 @@ export function getAverageExerciseTime(results) {
   return results.length ? totalExerciseTime / results.length : 0;
 }
 
-export function formatResultQuestion(question, correctAnswer) {
-  return typeof correctAnswer === "number" ? `${question} = ?` : question;
+export function formatResultQuestion(questionText) {
+  return /[.!?]$/.test(questionText.trim()) ? questionText : `${questionText} = ?`;
 }
 
 export function renderSessionResults({
@@ -34,7 +34,7 @@ export function renderSessionResults({
 
     const question = document.createElement("p");
     question.className = "result-question";
-    question.textContent = formatResultQuestion(result.question, result.correctAnswer);
+    question.textContent = formatResultQuestion(result.question);
 
     const answer = document.createElement("p");
     answer.className = "result-response";

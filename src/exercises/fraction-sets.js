@@ -21,10 +21,10 @@ export function createFractionExercise(random = Math.random) {
 
 export function isFractionAnswerCorrect(numerator, denominator, coloredObjects, totalObjects) {
   return (
-    Number.isInteger(numerator) &&
-    Number.isInteger(denominator) &&
+    Number.isSafeInteger(numerator) &&
+    Number.isSafeInteger(denominator) &&
     numerator > 0 &&
     denominator > 0 &&
-    numerator * totalObjects === denominator * coloredObjects
+    BigInt(numerator) * BigInt(totalObjects) === BigInt(denominator) * BigInt(coloredObjects)
   );
 }
