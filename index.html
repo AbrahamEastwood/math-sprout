@@ -404,20 +404,6 @@
               aria-label="Objects to color"
               data-i18n-aria-label="fractionObjectsLabel"
             ></div>
-            <fieldset class="fraction-response" id="fraction-response" hidden>
-              <legend data-i18n="fractionResponseLabel">Your fraction</legend>
-              <div class="fraction-response-fields">
-                <label for="fraction-numerator">
-                  <span data-i18n="numerator">Numerator</span>
-                  <select id="fraction-numerator"></select>
-                </label>
-                <span class="fraction-slash" aria-hidden="true">/</span>
-                <label for="fraction-denominator">
-                  <span data-i18n="denominator">Denominator</span>
-                  <select id="fraction-denominator"></select>
-                </label>
-              </div>
-            </fieldset>
           </div>
           <label id="answer-label" for="answer" data-i18n="answerLabel">Your answer</label>
           <div class="answer-row">
@@ -449,6 +435,7 @@
             <button class="number-key utility-key" id="clear-answer" type="button" aria-label="Clear answer" data-i18n-aria-label="clearAnswer">C</button>
             <button class="number-key" type="button" data-digit="0" aria-label="0">0</button>
             <button class="number-key utility-key" id="delete-digit" type="button" aria-label="Delete last digit" data-i18n-aria-label="deleteLastDigit">⌫</button>
+            <button class="number-key utility-key" id="fraction-separator" type="button" aria-label="Fraction bar" data-i18n-aria-label="fractionSeparator" hidden>/</button>
           </div>
         </form>
 

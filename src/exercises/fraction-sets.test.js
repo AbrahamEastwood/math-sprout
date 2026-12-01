@@ -47,9 +47,12 @@ describe("fraction set exercises", () => {
     });
   });
 
-  it("checks the exact colored-object count over the total, without reducing", () => {
+  it("accepts equivalent fractions for the colored-object count", () => {
     expect(isFractionAnswerCorrect(9, 12, 9, 12)).toBe(true);
-    expect(isFractionAnswerCorrect(3, 4, 9, 12)).toBe(false);
+    expect(isFractionAnswerCorrect(3, 4, 9, 12)).toBe(true);
+    expect(isFractionAnswerCorrect(4, 5, 16, 20)).toBe(true);
     expect(isFractionAnswerCorrect(9, 11, 9, 12)).toBe(false);
+    expect(isFractionAnswerCorrect(0, 0, 0, 0)).toBe(false);
+    expect(isFractionAnswerCorrect(1, 0, 1, 2)).toBe(false);
   });
 });

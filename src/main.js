@@ -43,10 +43,8 @@ const checkLabel = document.querySelector("#check-label");
 const answerRow = document.querySelector(".answer-row");
 const fractionExercise = document.querySelector("#fraction-exercise");
 const fractionObjectGrid = document.querySelector("#fraction-object-grid");
-const fractionResponse = document.querySelector("#fraction-response");
-const fractionNumeratorSelect = document.querySelector("#fraction-numerator");
-const fractionDenominatorSelect = document.querySelector("#fraction-denominator");
 const numberPad = document.querySelector(".number-pad");
+const fractionSeparatorButton = document.querySelector("#fraction-separator");
 const operationPicker = document.querySelector(".operation-picker");
 const operationCheckboxes = document.querySelectorAll('input[name="operation"]');
 const operationSettings = {
@@ -577,6 +575,10 @@ function createQuestion() {
     startedAt: performance.now(),
   };
   answerInput.value = "";
+  answerInput.setAttribute("data-i18n-placeholder", "answerPlaceholder");
+  answerInput.placeholder = translate("answerPlaceholder");
+  answerLabel.dataset.i18n = "answerLabel";
+  answerLabel.textContent = translate("answerLabel");
   questionText.textContent = `${question} = ?`;
   sectionLabel.textContent = translate("questionPrompt");
   setFractionControlsVisible(false);
@@ -586,31 +588,16 @@ function createQuestion() {
 }
 
 function setFractionControlsVisible(visible) {
+  const isIdentify = visible && currentExercise.kind === "fraction-set" &&
+    currentExercise.mode === "identify";
   fractionExercise.hidden = !visible;
-  answerLabel.hidden = visible;
-  answerInput.hidden = visible;
-  answerInput.disabled = visible || !sessionActive;
-  answerInput.required = !visible;
-  numberPad.hidden = visible;
+  answerLabel.hidden = visible && !isIdentify;
+  answerInput.hidden = visible && !isIdentify;
+  answerInput.disabled = (visible && !isIdentify) || !sessionActive;
+  answerInput.required = isIdentify || !visible;
+  numberPad.hidden = visible && !isIdentify;
+  fractionSeparatorButton.hidden = !isIdentify;
   answerRow.classList.toggle("fraction-answer-row", visible);
-  fractionResponse.hidden = !visible || currentExercise.kind !== "fraction-set" ||
-    currentExercise.mode !== "identify";
-}
-
-function populateFractionAnswerOptions(select, maximum) {
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.selected = true;
-  placeholder.disabled = true;
-  placeholder.textContent = "";
-  select.replaceChildren(placeholder);
-
-  for (let value = 1; value <= maximum; value += 1) {
-    const option = document.createElement("option");
-    option.value = String(value);
-    option.textContent = String(value);
-    select.append(option);
-  }
 }
 
 function createFractionQuestion() {
@@ -642,8 +629,10 @@ function createFractionQuestion() {
   questionText.textContent = question;
   sectionLabel.textContent = translate(isColoring ? "fractionColorLabel" : "fractionIdentifyLabel");
   answerInput.value = "";
-  answerInput.disabled = true;
-  answerInput.required = false;
+  answerInput.setAttribute("data-i18n-placeholder", "fractionAnswerPlaceholder");
+  answerInput.placeholder = translate("fractionAnswerPlaceholder");
+  answerLabel.dataset.i18n = "fractionResponseLabel";
+  answerLabel.textContent = translate("fractionResponseLabel");
   checkLabel.textContent = translate("checkAnswer");
   fractionObjectGrid.style.setProperty("--fraction-columns", String(generated.columns));
   fractionObjectGrid.style.maxWidth =
@@ -660,14 +649,9 @@ function createFractionQuestion() {
     fractionObjectGrid.append(object);
   }
 
-  fractionNumeratorSelect.value = "";
-  fractionDenominatorSelect.value = "";
-  populateFractionAnswerOptions(fractionNumeratorSelect, generated.totalObjects);
-  populateFractionAnswerOptions(fractionDenominatorSelect, generated.totalObjects);
-  fractionResponse.hidden = isColoring;
   setFractionControlsVisible(true);
   clearFeedback();
-  (isColoring ? fractionObjectGrid.querySelector("button") : fractionNumeratorSelect)
+  (isColoring ? fractionObjectGrid.querySelector("button") : answerInput)
     .focus({ preventScroll: true });
 }
 
@@ -693,6 +677,13 @@ function renderPracticeTargetOptions() {
       ? translate("exerciseCountTarget", { count: value })
       : translate("timeLimitTarget", { minutes: value });
     practiceTargetSelect.append(option);
+  });
+
+  fractionSeparatorButton.addEventListener("click", () => {
+    if (!sessionActive || currentExercise?.mode !== "identify") return;
+    if (!answerInput.value.includes("/")) answerInput.value += "/";
+    answerInput.focus({ preventScroll: true });
+    clearFeedback();
   });
 
   if (targetValues.includes(Number(selectedTarget))) {
@@ -888,25 +879,23 @@ answerForm.addEventListener("submit", (event) => {
     const coloredObjects = isColoring
       ? currentExercise.coloredObjectIndices.size
       : currentExercise.coloredObjects;
-    const numerator = isColoring
-      ? coloredObjects
-      : Number(fractionNumeratorSelect.value);
-    const denominator = isColoring
-      ? currentExercise.totalObjects
-      : Number(fractionDenominatorSelect.value);
-    if (!isColoring && (!fractionNumeratorSelect.value || !fractionDenominatorSelect.value)) {
-      setFeedback("typeAnswer", {}, "feedback feedback-try-again");
-      return;
+    if (isColoring) {
+      answer = `${coloredObjects}/${currentExercise.totalObjects}`;
+      answerIsCorrect = coloredObjects === currentExercise.coloredObjects;
+    } else {
+      answer = answerInput.value.trim();
+      const fraction = /^(\d+)\/(\d+)$/.exec(answer);
+      if (!fraction) {
+        setFeedback("typeAnswer", {}, "feedback feedback-try-again");
+        return;
+      }
+      answerIsCorrect = isFractionAnswerCorrect(
+        Number(fraction[1]),
+        Number(fraction[2]),
+        currentExercise.coloredObjects,
+        currentExercise.totalObjects,
+      );
     }
-    answer = `${numerator}/${denominator}`;
-    answerIsCorrect = isColoring
-      ? coloredObjects === currentExercise.coloredObjects
-      : isFractionAnswerCorrect(
-          numerator,
-          denominator,
-          currentExercise.coloredObjects,
-          currentExercise.totalObjects,
-        );
   } else {
     const value = answerInput.value.trim();
     if (value === "" || !/^-?\d+$/.test(value)) {
@@ -992,9 +981,6 @@ fractionObjectGrid.addEventListener("click", (event) => {
   object.setAttribute("aria-pressed", String(currentExercise.coloredObjectIndices.has(index)));
   clearFeedback();
 });
-
-fractionNumeratorSelect.addEventListener("change", clearFeedback);
-fractionDenominatorSelect.addEventListener("change", clearFeedback);
 
 newQuestionButton.addEventListener("click", () => {
   if (!sessionActive) return;
