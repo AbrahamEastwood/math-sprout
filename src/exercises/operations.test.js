@@ -27,8 +27,12 @@ describe("exercise operations", () => {
     expect(operations.fraction.formatQuestion(3, 4, 12)).toBe("What is 3/4 of 12?");
 
     const numbers = operations.fraction.makeNumbers({}, () => 0.999);
-    expect(numbers).toEqual([11, 12, 120]);
-    expect(operations.fraction.calculate(...numbers)).toBe(110);
+    expect(numbers).toEqual([9, 10, 100]);
+    expect(operations.fraction.calculate(...numbers)).toBe(90);
+
+    const lowNumbers = operations.fraction.makeNumbers({}, () => 0);
+    expect(lowNumbers).toEqual([1, 2, 2]);
+    expect(operations.fraction.calculate(...lowNumbers)).toBe(1);
   });
 
   it("keeps addition operands within their limits and the sum under maxResult", () => {

@@ -13,9 +13,9 @@ export function randomChoice(values, random = Math.random) {
 export const operations = {
   fraction: {
     makeNumbers({}, random = Math.random) {
-      const denominator = randomNumberBetween(2, 12, random);
-      const numerator = randomNumberBetween(1, denominator - 1, random);
-      const quotient = randomNumber(10, random);
+      const denominator = randomNumberBetween(2, 10, random);
+      const numerator = randomNumberBetween(1, Math.min(denominator - 1, 10), random);
+      const quotient = randomNumberBetween(1, Math.floor(100 / denominator), random);
       return [numerator, denominator, denominator * quotient];
     },
     calculate(numerator, denominator, wholeNumber) {
