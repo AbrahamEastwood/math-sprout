@@ -625,6 +625,7 @@ function createQuestion() {
   answerInput.hidden = isShapeFraction || isColoredFraction;
   answerInput.required = !isShapeFraction && !isColoredFraction;
   numberPad.hidden = isShapeFraction;
+  answerRow.hidden = isColoredFraction;
   answerRow.classList.toggle("shape-answer-row", isShapeFraction);
   shapeFractionBoard.hidden = !isShapeFraction;
   fractionAnswerRow.hidden = !isColoredFraction;
