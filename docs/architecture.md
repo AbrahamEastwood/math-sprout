@@ -21,10 +21,13 @@ flowchart TD
     I18N[src/translations.js: English, Belgian Dutch, and German strings]
     BROWSER[Browser APIs: DOM, dialogs, timers, performance clock]
     LOCAL[Browser localStorage]
+    PWA[Web app manifest and service worker]
+    CACHE[Browser Cache Storage: app assets]
     PAGES[GitHub Pages static deployment]
 
     HTML --> MAIN
     HTML --> CSS
+    HTML --> PWA
     MAIN --> OPS
     MAIN --> SESSION
     MAIN --> LEADERBOARD
@@ -33,13 +36,14 @@ flowchart TD
     MAIN --> I18N
     MAIN --> BROWSER
     STORAGE --> LOCAL
+    PWA --> CACHE
     HTML -. theme bootstrap .-> LOCAL
     PAGES --> HTML
 ```
 
 ## Runtime and data flow
 
-1. `index.html` supplies the semantic page structure and controls, loads `src/style.css`, and starts `src/main.js` as an ES module.
+1. `index.html` supplies the semantic page structure and controls, loads `src/style.css`, and starts `src/main.js` as an ES module. The Vite PWA plugin adds the web app manifest and registers a service worker that precaches the built app assets.
 2. Before the page is styled, a small inline script reads and validates the saved theme from `localStorage`, then sets theme data attributes on the document. This avoids initially rendering with the wrong theme when a valid preference exists.
 3. `main.js` reads the saved language, username, and exercise selection (including practice mode and target), applies translations, configures event handlers, and coordinates DOM updates. It owns the active practice session and its transient state.
 4. When a session starts, its practice mode and target are validated alongside the selected operations. Operation settings are passed to `src/exercises/operations.js`, which generates operands and calculates the answer. Random generation defaults to `Math.random`; helpers accept an injected random function to make their behavior testable.
@@ -59,6 +63,7 @@ flowchart TD
 | `src/storage.js` | Small helpers for reading and writing local preferences and the exercise selection. |
 | `src/translations.js` | English, Belgian Dutch, and German message dictionaries. |
 | `src/style.css` | Visual system, responsive layout, and theme styling driven by document data attributes and CSS variables. |
+| `vite.config.js` | Vite build configuration and PWA manifest/service-worker generation. |
 | `*.test.js` beside source modules | Vitest tests for operation generation, session calculations, storage helpers, translations, and results helpers. |
 
 `main.js` is the integration point: domain helpers do not own the DOM, while the entry point selects inputs, coordinates state, and renders changes. Prefer keeping arithmetic and session rules independently testable as the app grows.
@@ -67,6 +72,7 @@ flowchart TD
 
 - **Persistent browser state:** theme color/mode (`math-sprout.theme`), language (`math-sprout.language`), optional username (`math-sprout.username`), the app-wide exercise selection, practice mode, and target (`math-sprout.exercise-selection`), and two shared local leaderboards (`math-sprout.leaderboards`).
 - **Transient state:** active-session clock, current question, answers, scores, timings, open dialogs, and feedback live in memory and are lost on reload. Completed session results remain transient except for qualifying leaderboard entries.
+- **Offline app shell:** the generated service worker caches built static assets in browser Cache Storage. App data remains in localStorage; the service worker does not add remote persistence or synchronize data.
 - **No account or synchronization:** preferences are scoped to the current browser's origin and are not shared across devices.
 - **Storage failures:** theme, language, username, and leaderboard changes show status feedback when storage is unavailable. Exercise settings remain usable for the current visit and fall back to the page defaults on load when saved data is unavailable or invalid. Leaderboards remain available in memory for the current visit if browser storage cannot be used.
 
@@ -78,7 +84,7 @@ flowchart TD
 - `npm run preview` serves the production build locally.
 - `.github/workflows/build.yml` runs tests and a production build on pull requests and pushes to `master`.
 - `.github/workflows/deploy.yml` builds and tests the app, then deploys the static build to GitHub Pages on pushes to `master` or manual dispatch.
-- `vite.config.js` uses a relative base path so the built site can be served from a GitHub Pages project path.
+- `vite.config.js` uses a relative base path so the built site, manifest start URL, and service worker work from a GitHub Pages project path.
 
 Because the page uses JavaScript ES modules, use the Vite development server for reliable local development rather than relying on a browser's `file://` behavior.
 
