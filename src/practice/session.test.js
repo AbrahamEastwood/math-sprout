@@ -135,6 +135,42 @@ describe("local leaderboards", () => {
     });
   });
 
+  it("includes fraction exercise results in timed and exercise-count entries", () => {
+    const fractionResult = createExerciseResult({
+      question: "What fraction is shaded?",
+      correctAnswer: "1/2",
+      firstAnswer: "1/2",
+      isCorrect: true,
+      startedAt: 0,
+    }, false, 1_500);
+
+    expect(createLeaderboardEntry({
+      mode: "time-limit",
+      target: 1,
+      results: [fractionResult],
+      elapsedMilliseconds: 60_000,
+      name: "Ada",
+    })).toMatchObject({
+      correct: 1,
+      total: 1,
+      accuracy: 1,
+      mode: "time-limit",
+    });
+
+    expect(createLeaderboardEntry({
+      mode: "exercise-count",
+      target: 10,
+      results: Array.from({ length: 10 }, () => fractionResult),
+      elapsedMilliseconds: 60_000,
+      name: "Ada",
+    })).toMatchObject({
+      correct: 10,
+      total: 10,
+      accuracy: 1,
+      mode: "exercise-count",
+    });
+  });
+
   it("ranks by correct answers per minute, then accuracy, keeping earlier exact ties first", () => {
     const entries = [
       { name: "Earlier", correct: 5, total: 10, accuracy: 0.5, elapsedMilliseconds: 60_000 },
