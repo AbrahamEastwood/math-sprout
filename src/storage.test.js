@@ -145,6 +145,7 @@ describe("browser storage helpers", () => {
       target: 5,
       mode: "time-limit",
       elapsedMilliseconds: 300_000,
+      exerciseType: "object-fraction",
     };
     const leaderboards = { "time-limit": [entry], "exercise-count": [] };
     storeLeaderboards(leaderboards, storage);
@@ -158,6 +159,48 @@ describe("browser storage helpers", () => {
       "time-limit": [entry],
       "exercise-count": [],
     });
+  });
+
+  it("preserves typed entries and keeps older entries with an unavailable type", () => {
+    const storage = createStorage({
+      "math-sprout.leaderboards": JSON.stringify({
+        "time-limit": [
+          {
+            name: "Ada",
+            correct: 1,
+            total: 1,
+            accuracy: 1,
+            target: 1,
+            mode: "time-limit",
+            elapsedMilliseconds: 1_500,
+          },
+          {
+            name: "Lin",
+            correct: 1,
+            total: 1,
+            accuracy: 1,
+            target: 1,
+            mode: "time-limit",
+            elapsedMilliseconds: 1_000,
+            exerciseType: "unknown",
+          },
+        ],
+        "exercise-count": [],
+      }),
+    });
+
+    expect(getStoredLeaderboards(storage)["time-limit"]).toEqual([
+      {
+        name: "Ada",
+        correct: 1,
+        total: 1,
+        accuracy: 1,
+        target: 1,
+        mode: "time-limit",
+        elapsedMilliseconds: 1_500,
+        exerciseType: null,
+      },
+    ]);
   });
 
   it("returns empty leaderboards for missing or malformed saved data", () => {
