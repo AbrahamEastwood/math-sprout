@@ -36,6 +36,7 @@ import {
   LEADERBOARD_DISPLAY_LIMIT,
 } from "./practice/leaderboard.js";
 import { translations } from "./translations.js";
+import { getSelectedExerciseTypes } from "./ui/exercise-menu.js";
 import { renderSessionResults } from "./ui/results.js";
 
 const answerForm = document.querySelector("#answer-form");
@@ -102,8 +103,6 @@ const totalTimeText = document.querySelector("#total-time");
 const averageTimeText = document.querySelector("#average-time");
 const closeResultsButton = document.querySelector("#close-results");
 const usernameForm = document.querySelector("#username-form");
-const usernameDisplay = document.querySelector("#username-display");
-const displayUsername = document.querySelector("#display-username");
 const usernameInput = document.querySelector("#username");
 const clearUsernameButton = document.querySelector("#clear-username");
 const usernameStatus = document.querySelector("#username-status");
@@ -173,7 +172,7 @@ function translate(key, values = {}) {
 }
 
 const exerciseTypeTranslationKeys = {
-  fraction: "fraction",
+  fraction: "fractionOfNumber",
   "shape-fraction": "shapeToFraction",
   "colored-fraction": "coloredShapeFraction",
   "object-fraction": "fractionSets",
@@ -346,9 +345,11 @@ function loadLanguage() {
 }
 
 function selectedOperations() {
-  return [...operationCheckboxes]
-    .filter((checkbox) => checkbox.checked)
-    .map((checkbox) => checkbox.value);
+  return getSelectedExerciseTypes(
+    [...operationCheckboxes]
+      .filter((checkbox) => checkbox.checked)
+      .map((checkbox) => checkbox.value),
+  );
 }
 
 function selectedTables(operationKey) {
@@ -589,15 +590,12 @@ function updateSessionControls() {
   sessionToggleButton.disabled =
     !sessionActive &&
     (!hasValidPracticeMode || selected.length === 0 || !selected.every(operationSettingsAreValid));
-  usernameForm.hidden = settingsCollapsed;
   practiceModePicker.hidden = settingsCollapsed;
   practiceModePicker.disabled = sessionActive;
   practiceTargetLabel.hidden = mode === "" || mode === "free-form";
   practiceTargetSelect.required = !practiceTargetLabel.hidden;
-  operationPicker.hidden = settingsCollapsed || mode === "";
-  operationPicker.disabled = sessionActive || mode === "";
-  usernameDisplay.hidden = !settingsCollapsed || !username;
-  displayUsername.textContent = username;
+  operationPicker.hidden = settingsCollapsed;
+  operationPicker.disabled = sessionActive;
   Object.entries(operationSettings).forEach(([operationKey, settings]) => {
     settings.hidden = !selected.includes(operationKey);
     settings.disabled = sessionActive;

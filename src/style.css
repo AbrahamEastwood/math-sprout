@@ -216,13 +216,21 @@ h1 {
   gap: 8px;
 }
 
-.language-picker {
+.app-menu {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 20px;
+}
+
+.language-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .language-label {
@@ -341,37 +349,30 @@ h1 {
 }
 
 .username-form {
-  margin-top: 24px;
-  padding: 16px;
-  border: 1px solid var(--border-light);
-  border-radius: 18px;
-  background: var(--surface-subtle);
+  min-width: 0;
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   text-align: left;
 }
 
-.username-display {
-  margin-top: 24px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--primary);
-  border-radius: 16px;
-  background: linear-gradient(110deg, var(--primary-soft), var(--surface-subtle));
-  box-shadow: 0 8px 20px var(--shadow-soft);
-  color: var(--primary-soft-text);
-  font-size: 1.1rem;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-
 .username-form label {
-  display: block;
-  margin-bottom: 8px;
+  flex: 0 0 auto;
+  margin: 0;
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
 }
 
 .username-row {
+  min-width: 0;
+  flex: 1;
   display: flex;
   gap: 8px;
 }
@@ -379,10 +380,10 @@ h1 {
 #username {
   width: 100%;
   min-width: 0;
-  min-height: 52px;
-  padding: 10px 14px;
+  min-height: 42px;
+  padding: 8px 10px;
   border: 2px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--surface);
   color: var(--text);
   font-weight: 700;
@@ -395,9 +396,9 @@ h1 {
 
 .save-username-button,
 .clear-username-button {
-  min-height: 52px;
+  min-height: 42px;
   flex: 0 0 auto;
-  padding: 10px 14px;
+  padding: 8px 10px;
 }
 
 .save-username-button {
@@ -411,8 +412,9 @@ h1 {
 }
 
 .username-status {
-  min-height: 1.35em;
-  margin: 8px 0 0;
+  flex: 0 0 100%;
+  min-height: 0;
+  margin: 0;
   color: var(--success);
   font-size: 0.9rem;
   font-weight: 700;
@@ -441,6 +443,27 @@ h1 {
   padding: 0;
   border: 0;
   text-align: left;
+}
+
+.exercise-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.exercise-group {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  background: var(--surface-subtle);
+}
+
+.exercise-group legend {
+  padding: 0 6px;
+  color: var(--primary-ink);
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .practice-mode-picker {
@@ -498,7 +521,7 @@ h1 {
 .operation-options {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 .operation-card {
