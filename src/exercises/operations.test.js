@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isShapeFractionCorrect,
   operations,
+  parseFractionAnswer,
   randomChoice,
   randomNumber,
   randomNumberBetween,
@@ -46,6 +47,17 @@ describe("exercise operations", () => {
     expect(isShapeFractionCorrect(3, 4, 3, 4)).toBe(true);
     expect(isShapeFractionCorrect(2, 4, 3, 4)).toBe(false);
     expect(isShapeFractionCorrect(3, 3, 3, 4)).toBe(false);
+  });
+
+  it("generates colored-shape fractions and parses exact numerator and denominator answers", () => {
+    expect(operations["colored-fraction"].makeNumbers({}, () => 0)).toEqual([1, 2]);
+    expect(operations["colored-fraction"].makeNumbers({}, () => 0.999)).toEqual([9, 10]);
+
+    expect(parseFractionAnswer("3", "6")).toBe("3/6");
+    expect(parseFractionAnswer("1", "2")).not.toBe(parseFractionAnswer("3", "6"));
+    expect(parseFractionAnswer("", "6")).toBeNull();
+    expect(parseFractionAnswer("3.5", "6")).toBeNull();
+    expect(parseFractionAnswer("3", "0")).toBeNull();
   });
 
   it("keeps addition operands within their limits and the sum under maxResult", () => {

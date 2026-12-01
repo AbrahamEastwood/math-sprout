@@ -281,6 +281,15 @@
 
             <div class="operation-card">
               <label class="operation-option">
+                <input type="checkbox" name="operation" value="colored-fraction" />
+                <span class="operation-switch" aria-hidden="true"></span>
+                <span data-i18n="coloredShapeFraction">Colored shape to fraction</span>
+                <span class="operation-icon" aria-hidden="true">▦</span>
+              </label>
+            </div>
+
+            <div class="operation-card">
+              <label class="operation-option">
                 <input type="checkbox" name="operation" value="addition" checked />
                 <span class="operation-switch" aria-hidden="true"></span>
                 <span data-i18n="addition">Addition</span>
@@ -412,6 +421,15 @@
             role="group"
             hidden
           ></div>
+          <figure class="colored-fraction-figure" id="colored-fraction-figure" hidden>
+            <svg
+              class="colored-fraction-shape"
+              id="colored-fraction-shape"
+              viewBox="0 0 300 90"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+            ></svg>
+          </figure>
           <div class="answer-row">
             <input
               id="answer"
@@ -425,6 +443,42 @@
             <button class="check-button" id="check-answer" type="submit">
               <span class="button-icon" aria-hidden="true">↵</span>
               <span id="check-label" data-i18n="checkAnswer">Check answer</span>
+            </button>
+          </div>
+          <div
+            class="fraction-answer-row"
+            id="fraction-answer-row"
+            role="group"
+            aria-label="Fraction answer"
+            data-i18n-aria-label="fractionAnswer"
+            hidden
+          >
+            <label class="fraction-answer-field" for="fraction-numerator">
+              <span data-i18n="numerator">Numerator</span>
+              <input
+                id="fraction-numerator"
+                name="fraction-numerator"
+                type="text"
+                inputmode="none"
+                autocomplete="off"
+                aria-describedby="feedback"
+              />
+            </label>
+            <span class="fraction-divider" aria-hidden="true">/</span>
+            <label class="fraction-answer-field" for="fraction-denominator">
+              <span data-i18n="denominator">Denominator</span>
+              <input
+                id="fraction-denominator"
+                name="fraction-denominator"
+                type="text"
+                inputmode="none"
+                autocomplete="off"
+                aria-describedby="feedback"
+              />
+            </label>
+            <button class="check-button" id="check-fraction-answer" type="submit">
+              <span class="button-icon" aria-hidden="true">↵</span>
+              <span data-i18n="checkAnswer">Check answer</span>
             </button>
           </div>
 
