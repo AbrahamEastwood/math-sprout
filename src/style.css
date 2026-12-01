@@ -705,27 +705,6 @@ input:checked + .table-switch::after,
   line-height: 1.2;
 }
 
-.fraction-shape-figure {
-  width: min(100%, 480px);
-  margin: 0 auto 24px;
-}
-
-.fraction-shape {
-  display: block;
-  width: 100%;
-  max-height: 180px;
-}
-
-.fraction-shape .shape-part {
-  fill: var(--surface);
-  stroke: var(--border-strong);
-  stroke-width: 2;
-}
-
-.fraction-shape .shaded-part {
-  fill: var(--primary);
-}
-
 form {
   text-align: left;
 }
@@ -743,54 +722,44 @@ form label {
   gap: 12px;
 }
 
-.fraction-answer-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 12px;
-}
-
-.fraction-answer-field {
-  display: flex;
-  flex-direction: column;
+.shape-fraction-board {
+  display: grid;
+  grid-template-columns: repeat(var(--shape-part-columns, 5), minmax(0, 1fr));
   gap: 8px;
-  margin: 0;
-  text-align: center;
-}
-
-.fraction-answer-field input {
-  width: 88px;
-  min-height: 68px;
-  padding: 12px;
-  border: 2px solid var(--border);
-  border-radius: 16px;
+  max-width: 430px;
+  margin: 0 auto 18px;
+  padding: 8px;
+  border: 2px solid var(--border-strong);
+  border-radius: 18px;
   background: var(--surface);
-  color: var(--text);
-  font-size: 1.65rem;
-  font-weight: 800;
-  text-align: center;
 }
 
-.fraction-answer-field input:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.shape-fraction-board[hidden] {
+  display: none;
 }
 
-#fraction-numerator.answer-correct,
-#fraction-denominator.answer-correct {
-  animation: answer-correct-feedback 700ms ease-in-out;
+.shape-fraction-part {
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
 }
 
-#fraction-numerator.answer-incorrect,
-#fraction-denominator.answer-incorrect {
-  animation: answer-incorrect-feedback 700ms ease-in-out;
+.shape-fraction-part:hover:not(:disabled):not(.is-colored) {
+  border-color: var(--border-strong);
+  background: var(--primary-soft);
 }
 
-.fraction-divider {
-  padding-bottom: 17px;
-  color: var(--text);
-  font-size: 1.8rem;
-  font-weight: 800;
+.shape-fraction-part.is-colored {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.shape-answer-row .check-button {
+  width: 100%;
 }
 
 #answer {
@@ -817,6 +786,14 @@ button:focus-visible {
 }
 
 #answer.answer-incorrect {
+  animation: answer-incorrect-feedback 700ms ease-in-out;
+}
+
+.shape-fraction-board.answer-correct {
+  animation: answer-correct-feedback 700ms ease-in-out;
+}
+
+.shape-fraction-board.answer-incorrect {
   animation: answer-incorrect-feedback 700ms ease-in-out;
 }
 
@@ -976,15 +953,6 @@ button:disabled {
 
   .answer-row {
     flex-direction: column;
-  }
-
-  .fraction-answer-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .fraction-answer-row .check-button {
-    flex-basis: 100%;
   }
 
   .check-button {

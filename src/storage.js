@@ -16,7 +16,7 @@ const storageKeys = {
 
 const operationKeys = [
   "fraction",
-  "colored-fraction",
+  "shape-fraction",
   "addition",
   "subtraction",
   "multiplication",

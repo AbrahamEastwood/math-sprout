@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { getAverageExerciseTime, getDisplayedResults } from "./results.js";
+import {
+  formatResultQuestion,
+  getAverageExerciseTime,
+  getDisplayedResults,
+} from "./results.js";
 
 describe("session results helpers", () => {
   const results = [
@@ -16,5 +20,11 @@ describe("session results helpers", () => {
   it("calculates average time for all results, including the empty case", () => {
     expect(getAverageExerciseTime(results)).toBe(2000);
     expect(getAverageExerciseTime([])).toBe(0);
+  });
+
+  it("adds a missing answer prompt without duplicating question punctuation", () => {
+    expect(formatResultQuestion("4 + 3")).toBe("4 + 3 = ?");
+    expect(formatResultQuestion("Color 3/4 of the shape."))
+      .toBe("Color 3/4 of the shape.");
   });
 });
