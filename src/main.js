@@ -32,7 +32,7 @@ import {
 } from "./practice/session.js";
 import {
   addLeaderboardEntry,
-  createLeaderboardEntry,
+  createLeaderboardEntries,
   LEADERBOARD_DISPLAY_LIMIT,
 } from "./practice/leaderboard.js";
 import { translations } from "./translations.js";
@@ -170,6 +170,22 @@ let activeLeaderboardMode = "time-limit";
 
 function translate(key, values = {}) {
   return translations[language][key].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+}
+
+const exerciseTypeTranslationKeys = {
+  fraction: "fraction",
+  "shape-fraction": "shapeToFraction",
+  "colored-fraction": "coloredShapeFraction",
+  "object-fraction": "fractionSets",
+  addition: "addition",
+  subtraction: "subtraction",
+  multiplication: "multiplication",
+  division: "division",
+};
+
+function translateExerciseType(exerciseType) {
+  const translationKey = exerciseTypeTranslationKeys[exerciseType];
+  return translationKey ? translate(translationKey) : translate("unknownExerciseType");
 }
 
 function applyTranslations() {
@@ -631,6 +647,7 @@ function createQuestion() {
   }
 
   currentExercise = {
+    exerciseType: operationKey,
     question,
     correctAnswer: expectedAnswer,
     answerValue: isShapeFraction || isColoredFraction ? numbers[0] : expectedAnswer,
@@ -714,6 +731,7 @@ function createFractionQuestion() {
 
   currentExercise = {
     ...generated,
+    exerciseType: "object-fraction",
     kind: "fraction-set",
     question,
     correctAnswer: `${generated.coloredObjects}/${generated.totalObjects}`,
@@ -984,12 +1002,16 @@ function renderLeaderboard() {
     accuracy.textContent = translate("leaderboardAccuracy", {
       accuracy: Math.round(entry.accuracy * 100),
     });
+    const exerciseType = document.createElement("span");
+    exerciseType.textContent = translate("leaderboardExerciseType", {
+      type: translateExerciseType(entry.exerciseType),
+    });
     const target = document.createElement("span");
     target.textContent = translate(
       entry.mode === "time-limit" ? "timeLimitTarget" : "exerciseCountTarget",
       entry.mode === "time-limit" ? { minutes: entry.target } : { count: entry.target },
     );
-    details.append(learnerName, score, accuracy, target);
+    details.append(learnerName, score, accuracy, exerciseType, target);
     item.append(rankLabel, details);
     leaderboardList.append(item);
   });
@@ -1011,15 +1033,17 @@ function stopSession(expired = false, stoppedAt = performance.now()) {
     currentExercise = null;
   }
 
-  const entry = createLeaderboardEntry({
+  const entries = createLeaderboardEntries({
     mode: activePracticeMode,
     target: activePracticeTarget,
     results,
     elapsedMilliseconds: sessionElapsed,
     name: username,
   });
-  if (entry) {
-    leaderboards = addLeaderboardEntry(leaderboards, entry);
+  if (entries.length > 0) {
+    entries.forEach((entry) => {
+      leaderboards = addLeaderboardEntry(leaderboards, entry);
+    });
     try {
       storeLeaderboards(leaderboards);
       leaderboardStorageAvailable = true;

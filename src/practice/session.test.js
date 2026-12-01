@@ -12,6 +12,7 @@ import {
 import {
   addLeaderboardEntry,
   createLeaderboardEntry,
+  createLeaderboardEntries,
   LEADERBOARD_LIMIT,
   rankLeaderboardEntries,
 } from "./leaderboard.js";
@@ -137,6 +138,7 @@ describe("local leaderboards", () => {
 
   it("includes fraction exercise results in timed and exercise-count entries", () => {
     const fractionResult = createExerciseResult({
+      exerciseType: "object-fraction",
       question: "What fraction is shaded?",
       correctAnswer: "1/2",
       firstAnswer: "1/2",
@@ -144,31 +146,80 @@ describe("local leaderboards", () => {
       startedAt: 0,
     }, false, 1_500);
 
-    expect(createLeaderboardEntry({
+    expect(createLeaderboardEntries({
       mode: "time-limit",
       target: 1,
       results: [fractionResult],
       elapsedMilliseconds: 60_000,
       name: "Ada",
-    })).toMatchObject({
+    })).toMatchObject([{
+      exerciseType: "object-fraction",
       correct: 1,
       total: 1,
       accuracy: 1,
       mode: "time-limit",
-    });
+      elapsedMilliseconds: 1_500,
+    }]);
 
-    expect(createLeaderboardEntry({
+    expect(createLeaderboardEntries({
       mode: "exercise-count",
       target: 10,
       results: Array.from({ length: 10 }, () => fractionResult),
       elapsedMilliseconds: 60_000,
       name: "Ada",
-    })).toMatchObject({
+    })).toMatchObject([{
+      exerciseType: "object-fraction",
       correct: 10,
       total: 10,
       accuracy: 1,
       mode: "exercise-count",
-    });
+    }]);
+  });
+
+  it("creates separately scored entries only for types exercised in a completed session", () => {
+    const results = [
+      ...Array.from({ length: 6 }, (_, index) => ({
+        exerciseType: "fraction",
+        isCorrect: index < 5,
+        duration: 1_000,
+      })),
+      ...Array.from({ length: 4 }, (_, index) => ({
+        exerciseType: "addition",
+        isCorrect: index < 2,
+        duration: 2_000,
+      })),
+    ];
+
+    expect(createLeaderboardEntries({
+      mode: "exercise-count",
+      target: 10,
+      results,
+      elapsedMilliseconds: 20_000,
+      name: "Ada",
+    })).toMatchObject([
+      {
+        exerciseType: "fraction",
+        correct: 5,
+        total: 6,
+        accuracy: 5 / 6,
+        elapsedMilliseconds: 6_000,
+      },
+      {
+        exerciseType: "addition",
+        correct: 2,
+        total: 4,
+        accuracy: 0.5,
+        elapsedMilliseconds: 8_000,
+      },
+    ]);
+
+    expect(createLeaderboardEntries({
+      mode: "exercise-count",
+      target: 10,
+      results: results.slice(1),
+      elapsedMilliseconds: 20_000,
+      name: "Ada",
+    })).toEqual([]);
   });
 
   it("ranks by correct answers per minute, then accuracy, keeping earlier exact ties first", () => {
