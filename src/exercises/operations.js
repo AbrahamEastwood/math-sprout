@@ -10,6 +10,17 @@ export function randomChoice(values, random = Math.random) {
   return values[Math.floor(random() * values.length)];
 }
 
+export function parseFractionAnswer(numerator, denominator) {
+  if (!/^\d+$/.test(numerator) || !/^\d+$/.test(denominator)) return null;
+
+  const parsedNumerator = Number(numerator);
+  const parsedDenominator = Number(denominator);
+  if (!Number.isSafeInteger(parsedNumerator) || parsedNumerator < 1) return null;
+  if (!Number.isSafeInteger(parsedDenominator) || parsedDenominator < 1) return null;
+
+  return `${parsedNumerator}/${parsedDenominator}`;
+}
+
 export const operations = {
   fraction: {
     makeNumbers({}, random = Math.random) {
@@ -23,6 +34,13 @@ export const operations = {
     },
     formatQuestion(numerator, denominator, wholeNumber) {
       return `What is ${numerator}/${denominator} of ${wholeNumber}?`;
+    },
+  },
+  "colored-fraction": {
+    makeNumbers({}, random = Math.random) {
+      const denominator = randomNumberBetween(2, 10, random);
+      const numerator = randomNumberBetween(1, denominator - 1, random);
+      return [numerator, denominator];
     },
   },
   addition: {

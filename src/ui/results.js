@@ -30,7 +30,9 @@ export function renderSessionResults({
 
     const question = document.createElement("p");
     question.className = "result-question";
-    question.textContent = `${result.question} = ?`;
+    question.textContent = result.question.endsWith("?")
+      ? result.question
+      : `${result.question} = ?`;
 
     const answer = document.createElement("p");
     answer.className = "result-response";
