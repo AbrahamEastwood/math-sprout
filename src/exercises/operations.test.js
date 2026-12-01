@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isShapeFractionCorrect,
   operations,
   randomChoice,
   randomNumber,
@@ -33,6 +34,18 @@ describe("exercise operations", () => {
     const lowNumbers = operations.fraction.makeNumbers({}, () => 0);
     expect(lowNumbers).toEqual([1, 2, 2]);
     expect(operations.fraction.calculate(...lowNumbers)).toBe(1);
+  });
+
+  it("generates proper shape fractions and validates both selected and total parts", () => {
+    const numbers = operations["shape-fraction"].makeNumbers({}, () => 0.999);
+    expect(numbers).toEqual([9, 10]);
+
+    const lowNumbers = operations["shape-fraction"].makeNumbers({}, () => 0);
+    expect(lowNumbers).toEqual([1, 2]);
+
+    expect(isShapeFractionCorrect(3, 4, 3, 4)).toBe(true);
+    expect(isShapeFractionCorrect(2, 4, 3, 4)).toBe(false);
+    expect(isShapeFractionCorrect(3, 3, 3, 4)).toBe(false);
   });
 
   it("keeps addition operands within their limits and the sum under maxResult", () => {
