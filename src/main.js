@@ -1,4 +1,8 @@
-import { operations, randomChoice } from "./exercises/operations.js";
+import {
+  isShapeFractionCorrect,
+  operations,
+  randomChoice,
+} from "./exercises/operations.js";
 import {
   getStoredExerciseSelection,
   getStoredLanguage,
@@ -30,7 +34,9 @@ import { translations } from "./translations.js";
 import { renderSessionResults } from "./ui/results.js";
 
 const answerForm = document.querySelector("#answer-form");
+const answerLabel = document.querySelector("#answer-label");
 const answerInput = document.querySelector("#answer");
+const answerRow = document.querySelector(".answer-row");
 const questionText = document.querySelector("#question");
 const sectionLabel = document.querySelector(".section-label");
 const feedback = document.querySelector("#feedback");
@@ -60,6 +66,8 @@ const limitInputs = {
 };
 const tableCheckboxes = document.querySelectorAll('input[name^="table-"]');
 const numberPadButtons = document.querySelectorAll(".number-key");
+const numberPad = document.querySelector(".number-pad");
+const shapeFractionBoard = document.querySelector("#shape-fraction-board");
 const deleteDigitButton = document.querySelector("#delete-digit");
 const clearAnswerButton = document.querySelector("#clear-answer");
 const sessionToggleButton = document.querySelector("#session-toggle");
@@ -368,7 +376,7 @@ function saveExerciseSelection() {
 }
 
 function settingsForOperation(operationKey) {
-  if (operationKey === "fraction") {
+  if (operationKey === "fraction" || operationKey === "shape-fraction") {
     return {};
   }
   if (operationKey === "multiplication" || operationKey === "division") {
@@ -380,7 +388,7 @@ function settingsForOperation(operationKey) {
 }
 
 function operationSettingsAreValid(operationKey) {
-  if (operationKey === "fraction") {
+  if (operationKey === "fraction" || operationKey === "shape-fraction") {
     return true;
   }
   if (operationKey === "multiplication" || operationKey === "division") {
@@ -550,27 +558,85 @@ function createQuestion() {
   const operationKey = randomChoice(selected);
   const selectedOperation = operations[operationKey];
   const numbers = selectedOperation.makeNumbers(settingsForOperation(operationKey));
-  const expectedAnswer = selectedOperation.calculate(...numbers);
+  const isShapeFraction = operationKey === "shape-fraction";
+  const expectedAnswer = isShapeFraction
+    ? translate("shapeFractionPartsAnswer", {
+        numerator: numbers[0],
+        denominator: numbers[1],
+      })
+    : selectedOperation.calculate(...numbers);
   const question = operationKey === "fraction"
     ? translate("fractionQuestion", {
         numerator: numbers[0],
         denominator: numbers[1],
         wholeNumber: numbers[2],
       })
+    : isShapeFraction
+      ? translate("shapeFractionQuestion", { numerator: numbers[0], denominator: numbers[1] })
     : `${numbers[0]} ${selectedOperation.symbol} ${numbers[1]}`;
 
   currentExercise = {
     question,
     correctAnswer: expectedAnswer,
+    answerValue: isShapeFraction ? numbers[0] : expectedAnswer,
+    isShapeFraction,
+    partCount: isShapeFraction ? numbers[1] : null,
+    selectedParts: [],
     firstAnswer: null,
     isCorrect: null,
     startedAt: performance.now(),
   };
+  answerLabel.hidden = isShapeFraction;
   answerInput.value = "";
-  questionText.textContent = operationKey === "fraction" ? question : `${question} = ?`;
+  answerInput.hidden = isShapeFraction;
+  answerInput.required = !isShapeFraction;
+  numberPad.hidden = isShapeFraction;
+  answerRow.classList.toggle("shape-answer-row", isShapeFraction);
+  shapeFractionBoard.hidden = !isShapeFraction;
+  shapeFractionBoard.classList.remove("answer-correct", "answer-incorrect");
+  sectionLabel.textContent = translate(
+    isShapeFraction ? "shapeFractionPrompt" : "questionPrompt",
+  );
+  questionText.textContent = isShapeFraction
+    ? `${numbers[0]}/${numbers[1]}`
+    : operationKey === "fraction"
+      ? question
+      : `${question} = ?`;
+  if (isShapeFraction) {
+    renderShapeFractionParts(numbers[1]);
+  } else {
+    shapeFractionBoard.replaceChildren();
+  }
   checkLabel.textContent = translate("checkAnswer");
   clearFeedback();
-  answerInput.focus({ preventScroll: true });
+  if (isShapeFraction) {
+    shapeFractionBoard.querySelector("button")?.focus({ preventScroll: true });
+  } else {
+    answerInput.focus({ preventScroll: true });
+  }
+}
+
+function renderShapeFractionParts(count) {
+  shapeFractionBoard.replaceChildren();
+  shapeFractionBoard.style.setProperty("--shape-part-columns", String(Math.min(count, 5)));
+  shapeFractionBoard.setAttribute(
+    "aria-label",
+    translate("shapePartsLabel", { count }),
+  );
+  for (let index = 0; index < count; index += 1) {
+    const part = document.createElement("button");
+    part.type = "button";
+    part.className = "shape-fraction-part";
+    part.dataset.partIndex = String(index);
+    const isSelected = currentExercise.selectedParts.includes(index);
+    part.setAttribute("aria-pressed", String(isSelected));
+    part.setAttribute(
+      "aria-label",
+      translate("shapePartLabel", { part: index + 1, total: count }),
+    );
+    if (isSelected) part.classList.add("is-colored");
+    shapeFractionBoard.append(part);
+  }
 }
 
 function renderPracticeTargetOptions() {
@@ -609,10 +675,31 @@ function finishCurrentExercise(skipped, finishedAt = performance.now()) {
 }
 
 function showAnswerFeedback(isCorrect) {
-  answerInput.classList.remove("answer-correct", "answer-incorrect");
-  void answerInput.offsetWidth;
-  answerInput.classList.add(isCorrect ? "answer-correct" : "answer-incorrect");
+  const feedbackTarget = currentExercise.isShapeFraction ? shapeFractionBoard : answerInput;
+  feedbackTarget.classList.remove("answer-correct", "answer-incorrect");
+  void feedbackTarget.offsetWidth;
+  feedbackTarget.classList.add(isCorrect ? "answer-correct" : "answer-incorrect");
 }
+
+shapeFractionBoard.addEventListener("click", (event) => {
+  if (!sessionActive || !currentExercise?.isShapeFraction) return;
+  const part = event.target.closest(".shape-fraction-part");
+  if (!part) return;
+
+  const index = Number(part.dataset.partIndex);
+  const selectedIndex = currentExercise.selectedParts.indexOf(index);
+  if (selectedIndex === -1) {
+    currentExercise.selectedParts.push(index);
+    part.setAttribute("aria-pressed", "true");
+    part.classList.add("is-colored");
+  } else {
+    currentExercise.selectedParts.splice(selectedIndex, 1);
+    part.setAttribute("aria-pressed", "false");
+    part.classList.remove("is-colored");
+  }
+  shapeFractionBoard.classList.remove("answer-correct", "answer-incorrect");
+  clearFeedback();
+});
 
 function startSession() {
   const mode = practiceModeSelect.value;
@@ -783,21 +870,45 @@ answerForm.addEventListener("submit", (event) => {
   }
 
   const value = answerInput.value.trim();
-  if (value === "" || !/^-?\d+$/.test(value)) {
+  if (
+    !currentExercise.isShapeFraction &&
+    (value === "" || !/^-?\d+$/.test(value))
+  ) {
     setFeedback("typeAnswer", {}, "feedback feedback-try-again");
     return;
   }
 
-  const answer = Number(value);
+  const answer = currentExercise.isShapeFraction
+    ? currentExercise.selectedParts.length
+    : Number(value);
+  if (currentExercise.isShapeFraction && answer === 0) {
+    setFeedback("selectShapeParts", {}, "feedback feedback-try-again");
+    return;
+  }
+
   const isRetry = currentExercise.firstAnswer !== null;
-  const answerIsCorrect = answer === currentExercise.correctAnswer;
+  const answerIsCorrect = currentExercise.isShapeFraction
+    ? isShapeFractionCorrect(
+        answer,
+        shapeFractionBoard.children.length,
+        currentExercise.answerValue,
+        currentExercise.partCount,
+      )
+    : answer === currentExercise.correctAnswer;
   if (!isRetry) {
-    currentExercise.firstAnswer = answer;
+    currentExercise.firstAnswer = currentExercise.isShapeFraction
+      ? translate("shapeFractionPartsAnswer", {
+          numerator: answer,
+          denominator: currentExercise.partCount,
+        })
+      : answer;
   }
   currentExercise.isCorrect = !isRetry && answerIsCorrect;
   showAnswerFeedback(answerIsCorrect);
-  if (!answerIsCorrect) {
+  if (!answerIsCorrect && !currentExercise.isShapeFraction) {
     answerInput.value = "";
+  }
+  if (!answerIsCorrect) {
     setFeedback(
       "incorrectFeedback",
       { name: username ? `, ${username}` : "" },

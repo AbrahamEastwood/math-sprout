@@ -272,6 +272,15 @@
 
             <div class="operation-card">
               <label class="operation-option">
+                <input type="checkbox" name="operation" value="shape-fraction" />
+                <span class="operation-switch" aria-hidden="true"></span>
+                <span data-i18n="shapeToFraction">Shape to fraction</span>
+                <span class="operation-icon fraction-icon" aria-hidden="true">◩</span>
+              </label>
+            </div>
+
+            <div class="operation-card">
+              <label class="operation-option">
                 <input type="checkbox" name="operation" value="addition" checked />
                 <span class="operation-switch" aria-hidden="true"></span>
                 <span data-i18n="addition">Addition</span>
@@ -396,7 +405,13 @@
         <p class="question" id="question" aria-live="polite" hidden>0 + 0 = ?</p>
 
         <form id="answer-form" hidden>
-          <label for="answer" data-i18n="answerLabel">Your answer</label>
+          <label id="answer-label" for="answer" data-i18n="answerLabel">Your answer</label>
+          <div
+            class="shape-fraction-board"
+            id="shape-fraction-board"
+            role="group"
+            hidden
+          ></div>
           <div class="answer-row">
             <input
               id="answer"
