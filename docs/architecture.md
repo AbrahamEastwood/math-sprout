@@ -13,7 +13,8 @@ flowchart TD
     HTML[index.html: page structure and accessible controls]
     CSS[src/style.css: layout, themes, responsive styling]
     MAIN[src/main.js: UI orchestration and session state]
-    OPS[src/exercises/operations.js: question generation and arithmetic]
+    OPS[src/exercises/operations.js: arithmetic questions]
+    FRACTIONS[src/exercises/fraction-sets.js: fraction object sets]
     SESSION[src/practice/session.js: result and score rules]
     LEADERBOARD[src/practice/leaderboard.js: ranking and eligibility]
     RESULTS[src/ui/results.js: result filtering, summaries, rendering]
@@ -29,6 +30,7 @@ flowchart TD
     HTML --> CSS
     HTML --> PWA
     MAIN --> OPS
+    MAIN --> FRACTIONS
     MAIN --> SESSION
     MAIN --> LEADERBOARD
     MAIN --> RESULTS
@@ -46,7 +48,7 @@ flowchart TD
 1. `index.html` supplies the semantic page structure and controls, loads `src/style.css`, and starts `src/main.js` as an ES module. The Vite PWA plugin adds the web app manifest and registers a service worker that precaches the built app assets.
 2. Before the page is styled, a small inline script reads and validates the saved theme from `localStorage`, then sets theme data attributes on the document. This avoids initially rendering with the wrong theme when a valid preference exists.
 3. `main.js` reads the saved language, username, and exercise selection (including practice mode and target), applies translations, configures event handlers, and coordinates DOM updates. It owns the active practice session and its transient state.
-4. When a session starts, its practice mode and target are validated alongside the selected operations. Operation settings are passed to `src/exercises/operations.js`, which generates operands and calculates the answer. Random generation defaults to `Math.random`; helpers accept an injected random function to make their behavior testable.
+4. When a session starts, its practice mode and target are validated alongside the selected exercises. Arithmetic settings are passed to `src/exercises/operations.js`, which generates operands and calculates the answer. Fraction exercises use `src/exercises/fraction-sets.js` to generate an equal-row object set and either a coloring target or a pre-colored set to identify. Random generation defaults to `Math.random`; helpers accept an injected random function to make their behavior testable. `main.js` renders and validates the fraction interaction in the same session flow used by arithmetic questions.
 5. Answers and skips are recorded in in-memory session state. Exercise-count sessions stop when the target number of exercises is recorded; time-limit sessions stop when their duration expires and discard an unanswered exercise. Free-form and early-stopped sessions end manually. The elapsed time uses the browser's monotonic `performance.now()` clock. Ending a session opens a results dialog; `src/ui/results.js` filters and renders the results and computes summary times. Completed timed and exercise-count sessions with at least one recorded exercise also contribute to the device-local leaderboards. `src/practice/leaderboard.js` validates eligibility and ranks entries; `src/storage.js` persists the top 20 per mode.
 6. Usernames, language, theme preferences, the exercise selection (including practice mode and target), and timed and exercise-count leaderboards are stored locally in the browser. The exercise selection is a single app-wide setting, independent of the username. Leaderboards are shared across learner identities on this browser and are not synchronized. No data is sent to a server by the app.
 
@@ -57,6 +59,7 @@ flowchart TD
 | `index.html` | Accessible page markup, labels, controls, dialogs, and startup scripts. |
 | `src/main.js` | DOM wiring, translations and theme application, settings, session lifecycle, and transient application state. |
 | `src/exercises/operations.js` | Random-number helpers and the four arithmetic operation definitions, including operand generation. |
+| `src/exercises/fraction-sets.js` | Pure generation and answer validation for fraction exercises using equal-row object sets. |
 | `src/practice/session.js` | Pure helpers for score counting and converting an exercise into a result record. |
 | `src/practice/leaderboard.js` | Pure helpers for leaderboard eligibility, stable ranking, and top-20 retention. |
 | `src/ui/results.js` | Pure result-list selection and average calculation, plus DOM rendering of the results dialog. |
@@ -64,7 +67,7 @@ flowchart TD
 | `src/translations.js` | English, Belgian Dutch, and German message dictionaries. |
 | `src/style.css` | Visual system, responsive layout, and theme styling driven by document data attributes and CSS variables. |
 | `vite.config.js` | Vite build configuration and PWA manifest/service-worker generation. |
-| `*.test.js` beside source modules | Vitest tests for operation generation, session calculations, storage helpers, translations, and results helpers. |
+| `*.test.js` beside source modules | Vitest tests for operation and fraction-set generation, session calculations, storage helpers, translations, and results helpers. |
 
 `main.js` is the integration point: domain helpers do not own the DOM, while the entry point selects inputs, coordinates state, and renders changes. Prefer keeping arithmetic and session rules independently testable as the app grows.
 
@@ -93,7 +96,7 @@ Because the page uses JavaScript ES modules, use the Vite development server for
 - There is no backend, API, database, authentication, or remote persistence.
 - The app is a single-page experience with a single main orchestration module; it is not currently divided into a component framework or a formal state-management layer.
 - The username, language, theme, and exercise selection are persisted locally. Exercise settings are not keyed by username. Changes to progress tracking, accounts, or cross-device synchronization would require an explicit data and privacy design rather than extending the current preference storage implicitly.
-- The four operation types and the current settings are implemented directly in the page and operation definitions. New exercise formats may need a broader exercise model, but that is not present today.
+- The four arithmetic operation types and their settings are implemented directly in the page and operation definitions. Fraction object sets are handled as a specialized format by a pure exercise module and `main.js`; a general exercise model is not present.
 - The app targets touch-friendly phone and tablet use and includes English, Belgian Dutch, and German UI strings. Keep labels and accessibility attributes in sync when changing controls.
 
 ## Keeping this document useful

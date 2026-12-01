@@ -11,20 +11,6 @@ export function randomChoice(values, random = Math.random) {
 }
 
 export const operations = {
-  fraction: {
-    makeNumbers({}, random = Math.random) {
-      const denominator = randomNumberBetween(2, 10, random);
-      const numerator = randomNumberBetween(1, Math.min(denominator - 1, 10), random);
-      const quotient = randomNumberBetween(1, Math.floor(100 / denominator), random);
-      return [numerator, denominator, denominator * quotient];
-    },
-    calculate(numerator, denominator, wholeNumber) {
-      return wholeNumber / denominator * numerator;
-    },
-    formatQuestion(numerator, denominator, wholeNumber) {
-      return `What is ${numerator}/${denominator} of ${wholeNumber}?`;
-    },
-  },
   addition: {
     symbol: "+",
     makeNumbers({ maxResult, maxLeft, maxRight }, random = Math.random) {

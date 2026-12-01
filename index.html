@@ -396,7 +396,30 @@
         <p class="question" id="question" aria-live="polite" hidden>0 + 0 = ?</p>
 
         <form id="answer-form" hidden>
-          <label for="answer" data-i18n="answerLabel">Your answer</label>
+          <div class="fraction-exercise" id="fraction-exercise" hidden>
+            <div
+              class="fraction-object-grid"
+              id="fraction-object-grid"
+              role="group"
+              aria-label="Objects to color"
+              data-i18n-aria-label="fractionObjectsLabel"
+            ></div>
+            <fieldset class="fraction-response" id="fraction-response" hidden>
+              <legend data-i18n="fractionResponseLabel">Your fraction</legend>
+              <div class="fraction-response-fields">
+                <label for="fraction-numerator">
+                  <span data-i18n="numerator">Numerator</span>
+                  <select id="fraction-numerator"></select>
+                </label>
+                <span class="fraction-slash" aria-hidden="true">/</span>
+                <label for="fraction-denominator">
+                  <span data-i18n="denominator">Denominator</span>
+                  <select id="fraction-denominator"></select>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <label id="answer-label" for="answer" data-i18n="answerLabel">Your answer</label>
           <div class="answer-row">
             <input
               id="answer"
