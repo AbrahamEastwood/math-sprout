@@ -748,7 +748,7 @@ form label {
   background: var(--surface-muted);
 }
 
-.shape-fraction-part:hover:not(:disabled) {
+.shape-fraction-part:hover:not(:disabled):not(.is-colored) {
   border-color: var(--border-strong);
   background: var(--primary-soft);
 }
