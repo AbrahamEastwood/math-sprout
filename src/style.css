@@ -705,6 +705,42 @@ input:checked + .table-switch::after,
   line-height: 1.2;
 }
 
+.fraction-exercise {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 24px;
+}
+
+.fraction-exercise[hidden] {
+  display: none;
+}
+
+.fraction-object-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--fraction-columns), minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.fraction-object {
+  width: min(100%, 48px);
+  box-sizing: border-box;
+  min-height: 0;
+  aspect-ratio: 1;
+  justify-self: center;
+  padding: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.fraction-object[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 5px var(--surface);
+}
+
 form {
   text-align: left;
 }
@@ -926,6 +962,10 @@ button:disabled {
   gap: 8px;
   background: var(--primary);
   color: var(--primary-foreground);
+}
+
+.answer-row.fraction-answer-row .check-button {
+  width: 100%;
 }
 
 .check-button:hover:not(:disabled) {

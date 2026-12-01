@@ -290,6 +290,15 @@
 
             <div class="operation-card">
               <label class="operation-option">
+                <input type="checkbox" name="operation" value="object-fraction" />
+                <span class="operation-switch" aria-hidden="true"></span>
+                <span data-i18n="fractionSets">Fractions with objects</span>
+                <span class="operation-icon fraction-icon" aria-hidden="true">●</span>
+              </label>
+            </div>
+
+            <div class="operation-card">
+              <label class="operation-option">
                 <input type="checkbox" name="operation" value="addition" checked />
                 <span class="operation-switch" aria-hidden="true"></span>
                 <span data-i18n="addition">Addition</span>
@@ -414,6 +423,15 @@
         <p class="question" id="question" aria-live="polite" hidden>0 + 0 = ?</p>
 
         <form id="answer-form" hidden>
+          <div class="fraction-exercise" id="fraction-exercise" hidden>
+            <div
+              class="fraction-object-grid"
+              id="fraction-object-grid"
+              role="group"
+              aria-label="Objects to color"
+              data-i18n-aria-label="fractionObjectsLabel"
+            ></div>
+          </div>
           <label id="answer-label" for="answer" data-i18n="answerLabel">Your answer</label>
           <div
             class="shape-fraction-board"
@@ -495,6 +513,7 @@
             <button class="number-key utility-key" id="clear-answer" type="button" aria-label="Clear answer" data-i18n-aria-label="clearAnswer">C</button>
             <button class="number-key" type="button" data-digit="0" aria-label="0">0</button>
             <button class="number-key utility-key" id="delete-digit" type="button" aria-label="Delete last digit" data-i18n-aria-label="deleteLastDigit">⌫</button>
+            <button class="number-key utility-key" id="fraction-separator" type="button" aria-label="Fraction bar" data-i18n-aria-label="fractionSeparator" hidden>/</button>
           </div>
         </form>
 

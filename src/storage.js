@@ -18,6 +18,7 @@ const operationKeys = [
   "fraction",
   "shape-fraction",
   "colored-fraction",
+  "object-fraction",
   "addition",
   "subtraction",
   "multiplication",

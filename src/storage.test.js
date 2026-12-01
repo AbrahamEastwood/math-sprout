@@ -16,6 +16,7 @@ const exerciseSelection = {
     "fraction",
     "shape-fraction",
     "colored-fraction",
+    "object-fraction",
     "addition",
     "multiplication",
   ],
