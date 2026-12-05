@@ -222,6 +222,68 @@ describe("local leaderboards", () => {
     })).toEqual([]);
   });
 
+  it("records missing-number exercise results alongside ordinary exercises in both modes", () => {
+    const timedMissingResult = createExerciseResult({
+      exerciseType: "missing-addition",
+      question: "_ + 7 = 15",
+      correctAnswer: 8,
+      firstAnswer: 8,
+      isCorrect: true,
+      startedAt: 0,
+    }, false, 2_000);
+
+    expect(createLeaderboardEntries({
+      mode: "time-limit",
+      target: 1,
+      results: [timedMissingResult],
+      elapsedMilliseconds: 60_000,
+      name: "Ada",
+    })).toMatchObject([{
+      exerciseType: "missing-addition",
+      correct: 1,
+      total: 1,
+      accuracy: 1,
+      mode: "time-limit",
+      elapsedMilliseconds: 2_000,
+    }]);
+
+    const mixedResults = [
+      ...Array.from({ length: 5 }, (_, index) => ({
+        exerciseType: "addition",
+        isCorrect: index < 4,
+        duration: 1_000,
+      })),
+      ...Array.from({ length: 5 }, (_, index) => ({
+        exerciseType: "missing-division",
+        isCorrect: index < 5,
+        duration: 2_000,
+      })),
+    ];
+
+    expect(createLeaderboardEntries({
+      mode: "exercise-count",
+      target: 10,
+      results: mixedResults,
+      elapsedMilliseconds: 15_000,
+      name: "Ada",
+    })).toMatchObject([
+      {
+        exerciseType: "addition",
+        correct: 4,
+        total: 5,
+        accuracy: 0.8,
+        elapsedMilliseconds: 5_000,
+      },
+      {
+        exerciseType: "missing-division",
+        correct: 5,
+        total: 5,
+        accuracy: 1,
+        elapsedMilliseconds: 10_000,
+      },
+    ]);
+  });
+
   it("ranks by correct answers per minute, then accuracy, keeping earlier exact ties first", () => {
     const entries = [
       { name: "Earlier", correct: 5, total: 10, accuracy: 0.5, elapsedMilliseconds: 60_000 },
