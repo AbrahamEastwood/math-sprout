@@ -48,8 +48,10 @@ describe("browser storage helpers", () => {
   it("only returns supported saved languages", () => {
     expect(getStoredLanguage(createStorage({ "math-sprout.language": "en" }))).toBe("en");
     expect(getStoredLanguage(createStorage({ "math-sprout.language": "nl-BE" }))).toBe("nl-BE");
+    expect(getStoredLanguage(createStorage({ "math-sprout.language": "nl-NL" }))).toBe("nl-NL");
     expect(getStoredLanguage(createStorage({ "math-sprout.language": "de" }))).toBe("de");
-    expect(getStoredLanguage(createStorage({ "math-sprout.language": "fr" }))).toBeNull();
+    expect(getStoredLanguage(createStorage({ "math-sprout.language": "fr" }))).toBe("fr");
+    expect(getStoredLanguage(createStorage({ "math-sprout.language": "es" }))).toBeNull();
   });
 
   it("trims saved usernames and removes whitespace-only values", () => {
