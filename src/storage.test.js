@@ -12,7 +12,14 @@ import {
 } from "./storage.js";
 
 const exerciseSelection = {
-  selectedOperations: ["addition", "multiplication"],
+  selectedOperations: [
+    "fraction",
+    "shape-fraction",
+    "colored-fraction",
+    "object-fraction",
+    "addition",
+    "multiplication",
+  ],
   addition: { maxLeft: 20, maxRight: 30, maxResult: 50 },
   subtraction: { maxLeft: 10, maxRight: 10, maxResult: 10 },
   multiplicationTables: [2, 5, 12],
@@ -138,6 +145,7 @@ describe("browser storage helpers", () => {
       target: 5,
       mode: "time-limit",
       elapsedMilliseconds: 300_000,
+      exerciseType: "object-fraction",
     };
     const leaderboards = { "time-limit": [entry], "exercise-count": [] };
     storeLeaderboards(leaderboards, storage);
@@ -151,6 +159,48 @@ describe("browser storage helpers", () => {
       "time-limit": [entry],
       "exercise-count": [],
     });
+  });
+
+  it("preserves typed entries and keeps older entries with an unavailable type", () => {
+    const storage = createStorage({
+      "math-sprout.leaderboards": JSON.stringify({
+        "time-limit": [
+          {
+            name: "Ada",
+            correct: 1,
+            total: 1,
+            accuracy: 1,
+            target: 1,
+            mode: "time-limit",
+            elapsedMilliseconds: 1_500,
+          },
+          {
+            name: "Lin",
+            correct: 1,
+            total: 1,
+            accuracy: 1,
+            target: 1,
+            mode: "time-limit",
+            elapsedMilliseconds: 1_000,
+            exerciseType: "unknown",
+          },
+        ],
+        "exercise-count": [],
+      }),
+    });
+
+    expect(getStoredLeaderboards(storage)["time-limit"]).toEqual([
+      {
+        name: "Ada",
+        correct: 1,
+        total: 1,
+        accuracy: 1,
+        target: 1,
+        mode: "time-limit",
+        elapsedMilliseconds: 1_500,
+        exerciseType: null,
+      },
+    ]);
   });
 
   it("returns empty leaderboards for missing or malformed saved data", () => {

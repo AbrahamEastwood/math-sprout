@@ -41,6 +41,7 @@ export function createExerciseResult(exercise, skipped, finishedAt) {
   if (!exercise || (exercise.firstAnswer === null && !skipped)) return null;
 
   return {
+    ...(exercise.exerciseType ? { exerciseType: exercise.exerciseType } : {}),
     question: exercise.question,
     correctAnswer: exercise.correctAnswer,
     firstAnswer: exercise.firstAnswer,

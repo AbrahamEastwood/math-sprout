@@ -3,6 +3,7 @@ import {
   isValidPracticeTarget,
   TIME_LIMIT_TARGETS_MINUTES,
 } from "./practice/session.js";
+import { EXERCISE_TYPES } from "./exercises/types.js";
 
 import { translations } from "./translations.js";
 
@@ -14,7 +15,6 @@ const storageKeys = {
   leaderboards: "math-sprout.leaderboards",
 };
 
-const operationKeys = ["addition", "subtraction", "multiplication", "division"];
 const tableNumbers = Array.from({ length: 12 }, (_, index) => index + 1);
 const emptyLeaderboards = () => ({ "time-limit": [], "exercise-count": [] });
 
@@ -40,7 +40,7 @@ export function getStoredExerciseSelection(storage = localStorage) {
   if (
     !selection ||
     !Array.isArray(selection.selectedOperations) ||
-    selection.selectedOperations.some((operation) => !operationKeys.includes(operation)) ||
+    selection.selectedOperations.some((operation) => !EXERCISE_TYPES.includes(operation)) ||
     new Set(selection.selectedOperations).size !== selection.selectedOperations.length ||
     !isValidLimits(selection.addition, 2) ||
     !isValidLimits(selection.subtraction, 0) ||
@@ -157,6 +157,10 @@ function getValidLeaderboardEntries(entries, mode) {
     entry.mode === mode &&
     Number.isFinite(entry.elapsedMilliseconds) &&
     entry.elapsedMilliseconds > 0 &&
-    isValidPracticeTarget(mode, entry.target)
-  )).slice(0, 20);
+    isValidPracticeTarget(mode, entry.target) &&
+    (entry.exerciseType == null || EXERCISE_TYPES.includes(entry.exerciseType))
+  )).slice(0, 20).map((entry) => ({
+    ...entry,
+    exerciseType: entry.exerciseType ?? null,
+  }));
 }

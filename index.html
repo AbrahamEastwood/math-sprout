@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f4ff" />
     <meta name="description" content="Een fijne plek waar kinderen hun rekenvaardigheden oefenen." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Sprout" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title data-i18n="pageTitle">Math Sprout — Oefen je rekenen</title>
     <script>
       (() => {
@@ -35,35 +38,38 @@
         <p class="eyebrow" data-i18n="tagline">A little practice goes a long way</p>
       </header>
 
-      <div class="language-picker">
-        <span class="language-label" id="language-label" data-i18n="languageLabel">Language</span>
-        <button
-          class="language-toggle"
-          id="language-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="language-options"
-          aria-labelledby="language-label selected-language"
-        >
-          <img class="language-flag language-flag-hidden" data-selected-language-flag="en" src="assets/flags/uk.png" alt="" />
-          <img class="language-flag" data-selected-language-flag="nl-BE" src="assets/flags/belgium.png" alt="" />
-          <img class="language-flag language-flag-hidden" data-selected-language-flag="de" src="assets/flags/germany.png" alt="" />
-          <span id="selected-language">Nederlands</span>
-          <span class="language-chevron" aria-hidden="true">⌄</span>
-        </button>
-        <div class="language-options" id="language-options" role="group" aria-labelledby="language-label" hidden>
-          <button class="language-option" type="button" data-language="en" aria-pressed="false">
-            <img class="language-flag" src="assets/flags/uk.png" alt="" />
-            <span data-i18n="englishLanguage">English</span>
+      <nav class="app-menu" aria-label="App settings" data-i18n-aria-label="appMenu">
+        <div class="language-picker">
+          <span class="language-label" id="language-label" data-i18n="languageLabel">Language</span>
+          <button
+            class="language-toggle"
+            id="language-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="language-options"
+            aria-label="Language"
+            data-i18n-aria-label="languageLabel"
+          >
+            <img class="language-flag language-flag-hidden" data-selected-language-flag="en" src="assets/flags/uk.png" alt="" />
+            <img class="language-flag" data-selected-language-flag="nl-BE" src="assets/flags/belgium.png" alt="" />
+            <img class="language-flag language-flag-hidden" data-selected-language-flag="de" src="assets/flags/germany.png" alt="" />
+            <span id="selected-language">Nederlands</span>
+            <span class="language-chevron" aria-hidden="true">⌄</span>
           </button>
-          <button class="language-option" type="button" data-language="nl-BE" aria-pressed="true">
-            <img class="language-flag" src="assets/flags/belgium.png" alt="" />
-            <span data-i18n="dutchLanguage">Nederlands</span>
-          </button>
-          <button class="language-option" type="button" data-language="de" aria-pressed="false">
-            <img class="language-flag" src="assets/flags/germany.png" alt="" />
-            <span data-i18n="germanLanguage">Duits</span>
-          </button>
+          <div class="language-options" id="language-options" role="group" aria-labelledby="language-label" hidden>
+            <button class="language-option" type="button" data-language="en" aria-pressed="false">
+              <img class="language-flag" src="assets/flags/uk.png" alt="" />
+              <span data-i18n="englishLanguage">English</span>
+            </button>
+            <button class="language-option" type="button" data-language="nl-BE" aria-pressed="true">
+              <img class="language-flag" src="assets/flags/belgium.png" alt="" />
+              <span data-i18n="dutchLanguage">Nederlands</span>
+            </button>
+            <button class="language-option" type="button" data-language="de" aria-pressed="false">
+              <img class="language-flag" src="assets/flags/germany.png" alt="" />
+              <span data-i18n="germanLanguage">Duits</span>
+            </button>
+          </div>
         </div>
         <button
           class="theme-picker-button"
@@ -78,6 +84,41 @@
         >
           <span class="rainbow-icon" aria-hidden="true"></span>
         </button>
+        <form class="username-form" id="username-form">
+          <label class="visually-hidden" for="username" data-i18n="usernameLabel">Username</label>
+          <div class="username-row">
+            <span class="username-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0z"></path>
+              </svg>
+            </span>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              maxlength="24"
+              autocomplete="nickname"
+              placeholder="Add a username"
+              data-i18n-placeholder="usernamePlaceholder"
+            />
+            <button
+              class="save-username-button"
+              type="submit"
+              aria-label="Save username"
+              data-i18n-aria-label="saveUsername"
+              title="Save"
+              data-i18n-title="save"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 3h13l4 4v14H3V3zm3 2v5h9V5zm1 9v5h8v-5z"></path>
+                <path d="M8 5h6v3H8z"></path>
+              </svg>
+            </button>
+            <button class="clear-username-button" id="clear-username" type="button" hidden data-i18n="clear">Clear</button>
+          </div>
+          <p class="username-status" id="username-status" role="status" aria-live="polite"></p>
+        </form>
         <button
           class="high-scores-button"
           id="high-scores-button"
@@ -90,7 +131,7 @@
           <span aria-hidden="true">🏆</span>
           <span class="high-scores-label" data-i18n="highScores">High Scores</span>
         </button>
-      </div>
+      </nav>
       <p class="leaderboard-storage-warning" id="leaderboard-storage-warning" role="status" aria-live="polite" data-i18n="leaderboardStorageUnavailable" hidden>
         High scores are available for this visit, but could not be saved in this browser.
       </p>
@@ -213,51 +254,42 @@
         <button class="close-leaderboard-button" id="close-leaderboard-button" type="button" data-i18n="close">Close</button>
       </dialog>
 
-      <form class="username-form" id="username-form">
-        <label for="username" data-i18n="usernamePrompt">What should we call you?</label>
-        <div class="username-row">
-          <input
-            id="username"
-            name="username"
-            type="text"
-            maxlength="24"
-            autocomplete="nickname"
-            placeholder="Add a username"
-            data-i18n-placeholder="usernamePlaceholder"
-          />
-          <button class="save-username-button" type="submit" data-i18n="save">Save</button>
-          <button class="clear-username-button" id="clear-username" type="button" hidden data-i18n="clear">Clear</button>
-        </div>
-        <p class="username-status" id="username-status" role="status" aria-live="polite"></p>
-      </form>
-      <div class="username-display" id="username-display" hidden>
-        <span id="display-username"></span>
-      </div>
-
       <section class="exercise" aria-labelledby="question">
-        <fieldset class="practice-mode-picker" id="practice-mode-picker">
-          <legend data-i18n="practiceMode">Practice mode</legend>
-          <div class="practice-mode-options">
-            <label>
-              <span data-i18n="mode">Mode</span>
-              <select id="practice-mode" required>
-                <option value="" selected disabled data-i18n="choosePracticeMode">Choose a mode</option>
-                <option value="exercise-count" data-i18n="exerciseCountMode">Exercise count</option>
-                <option value="time-limit" data-i18n="timeLimitMode">Time limit</option>
-                <option value="free-form" data-i18n="freeFormMode">Free-form</option>
-              </select>
-            </label>
-            <label id="practice-target-label" hidden>
-              <span data-i18n="practiceTarget">Target</span>
-              <select id="practice-target" required>
-                <option value="" selected disabled data-i18n="choosePracticeTarget">Choose a target</option>
-              </select>
-            </label>
+        <section class="menu-step group-step" id="exercise-group-step" aria-labelledby="exercise-group-title">
+          <p class="step-indicator" data-i18n="stepOneOfThree">Step 1 of 3</p>
+          <h2 id="exercise-group-title" data-i18n="chooseExerciseGroup">What would you like to practise?</h2>
+          <div class="exercise-group-choices">
+            <button class="exercise-group-choice" type="button" data-exercise-group-choice="addition-subtraction">
+              <span class="exercise-group-symbol" aria-hidden="true">+ −</span>
+              <span data-i18n="additionSubtractionGroup">Addition & subtraction</span>
+              <span class="exercise-group-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="exercise-group-choice" type="button" data-exercise-group-choice="multiplication-division">
+              <span class="exercise-group-symbol" aria-hidden="true">× ÷</span>
+              <span data-i18n="multiplicationDivisionGroup">Multiplication & division</span>
+              <span class="exercise-group-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="exercise-group-choice" type="button" data-exercise-group-choice="fractions">
+              <span class="exercise-group-symbol" aria-hidden="true">¼</span>
+              <span data-i18n="fractionsGroup">Fractions</span>
+              <span class="exercise-group-arrow" aria-hidden="true">›</span>
+            </button>
           </div>
-        </fieldset>
-        <fieldset class="operation-picker" hidden>
-          <legend data-i18n="chooseExercises">Choose your exercises</legend>
-          <div class="operation-options">
+        </section>
+
+        <section class="menu-step exercise-step" id="exercise-choice-step" aria-labelledby="exercise-step-title" hidden>
+          <div class="menu-step-heading">
+            <p class="step-indicator" data-i18n="stepTwoOfThree">Step 2 of 3</p>
+            <button class="menu-back-button" id="back-to-groups" type="button" data-i18n="backToGroups">‹ Choose another group</button>
+            <h2 id="exercise-step-title" data-i18n="chooseExercises">Choose your exercises</h2>
+            <p data-i18n="chooseMultipleExercises">Choose one or more exercises.</p>
+          </div>
+        <fieldset class="operation-picker">
+          <legend class="visually-hidden" data-i18n="chooseExercises">Choose your exercises</legend>
+          <div class="exercise-groups">
+            <fieldset class="exercise-group" data-exercise-group="addition-subtraction">
+              <legend data-i18n="additionSubtractionGroup">Addition & subtraction</legend>
+              <div class="operation-options">
             <div class="operation-card">
               <label class="operation-option">
                 <input type="checkbox" name="operation" value="addition" checked />
@@ -309,7 +341,12 @@
                 </div>
               </fieldset>
             </div>
+          </div>
+            </fieldset>
 
+            <fieldset class="exercise-group" data-exercise-group="multiplication-division">
+              <legend data-i18n="multiplicationDivisionGroup">Multiplication & division</legend>
+              <div class="operation-options">
             <div class="operation-card">
               <label class="operation-option">
                 <input type="checkbox" name="operation" value="multiplication" />
@@ -362,9 +399,81 @@
               </fieldset>
             </div>
           </div>
+            </fieldset>
+            <fieldset class="exercise-group" data-exercise-group="fractions">
+              <legend data-i18n="fractionsGroup">Fractions</legend>
+              <div class="operation-options">
+                <div class="operation-card">
+                  <label class="operation-option">
+                    <input type="checkbox" name="operation" value="fraction" />
+                    <span class="operation-switch" aria-hidden="true"></span>
+                    <span data-i18n="fractionOfNumber">Fraction of a number</span>
+                    <span class="operation-icon fraction-icon" aria-hidden="true">¼</span>
+                  </label>
+                </div>
+
+                <div class="operation-card">
+                  <label class="operation-option">
+                    <input type="checkbox" name="operation" value="shape-fraction" />
+                    <span class="operation-switch" aria-hidden="true"></span>
+                    <span data-i18n="shapeToFraction">Shape to fraction</span>
+                    <span class="operation-icon fraction-icon" aria-hidden="true">◩</span>
+                  </label>
+                </div>
+
+                <div class="operation-card">
+                  <label class="operation-option">
+                    <input type="checkbox" name="operation" value="colored-fraction" />
+                    <span class="operation-switch" aria-hidden="true"></span>
+                    <span data-i18n="coloredShapeFraction">Colored shape to fraction</span>
+                    <span class="operation-icon" aria-hidden="true">▦</span>
+                  </label>
+                </div>
+
+                <div class="operation-card">
+                  <label class="operation-option">
+                    <input type="checkbox" name="operation" value="object-fraction" />
+                    <span class="operation-switch" aria-hidden="true"></span>
+                    <span data-i18n="fractionSets">Fractions with objects</span>
+                    <span class="operation-icon fraction-icon" aria-hidden="true">●</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+          <button class="menu-next-button" id="continue-to-mode" type="button" data-i18n="continueToMode" disabled>Choose practice mode</button>
+        </section>
+
+        <section class="menu-step mode-step" id="practice-mode-step" aria-labelledby="practice-mode-title" hidden>
+          <div class="menu-step-heading">
+            <p class="step-indicator" data-i18n="stepThreeOfThree">Step 3 of 3</p>
+            <button class="menu-back-button" id="back-to-exercises" type="button" data-i18n="backToExercises">‹ Change exercises</button>
+            <h2 id="practice-mode-title" data-i18n="choosePracticeMode">Choose a practice mode</h2>
+          </div>
+        <fieldset class="practice-mode-picker" id="practice-mode-picker">
+          <legend class="visually-hidden" data-i18n="practiceMode">Practice mode</legend>
+          <div class="practice-mode-options">
+            <label>
+              <span data-i18n="mode">Mode</span>
+              <select id="practice-mode" required>
+                <option value="" selected disabled data-i18n="choosePracticeMode">Choose a mode</option>
+                <option value="time-limit" data-i18n="timeLimitMode">Timed</option>
+                <option value="free-form" data-i18n="freeFormMode">Free-form</option>
+                <option value="exercise-count" data-i18n="exerciseCountMode">Number of exercises</option>
+              </select>
+            </label>
+            <label id="practice-target-label" hidden>
+              <span data-i18n="practiceTarget">Target</span>
+              <select id="practice-target" required>
+                <option value="" selected disabled data-i18n="choosePracticeTarget">Choose a target</option>
+              </select>
+            </label>
+          </div>
         </fieldset>
 
         <button class="session-button" id="session-toggle" type="button" data-i18n="start">Start</button>
+        </section>
         <progress
           class="session-progress"
           id="session-progress"
@@ -378,13 +487,37 @@
           <p class="score-counter" id="score-counter" aria-live="polite" aria-atomic="true">Score: 0 / 0</p>
           <p class="timer-counter"><span data-i18n="time">Time</span>: <span id="elapsed-time" aria-live="off">00:00</span></p>
         </div>
-        <p class="intro" id="intro" data-i18n="intro">Choose what you’d like to practise, then press Start.</p>
+        <p class="intro" id="intro" data-i18n="intro" hidden>Choose your exercises and a practice mode, then press Start.</p>
 
         <p class="section-label" hidden data-i18n="questionPrompt">What is…?</p>
         <p class="question" id="question" aria-live="polite" hidden>0 + 0 = ?</p>
 
         <form id="answer-form" hidden>
-          <label for="answer" data-i18n="answerLabel">Your answer</label>
+          <div class="fraction-exercise" id="fraction-exercise" hidden>
+            <div
+              class="fraction-object-grid"
+              id="fraction-object-grid"
+              role="group"
+              aria-label="Objects to color"
+              data-i18n-aria-label="fractionObjectsLabel"
+            ></div>
+          </div>
+          <label id="answer-label" for="answer" data-i18n="answerLabel">Your answer</label>
+          <div
+            class="shape-fraction-board"
+            id="shape-fraction-board"
+            role="group"
+            hidden
+          ></div>
+          <figure class="colored-fraction-figure" id="colored-fraction-figure" hidden>
+            <svg
+              class="colored-fraction-shape"
+              id="colored-fraction-shape"
+              viewBox="0 0 300 90"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+            ></svg>
+          </figure>
           <div class="answer-row">
             <input
               id="answer"
@@ -398,6 +531,42 @@
             <button class="check-button" id="check-answer" type="submit">
               <span class="button-icon" aria-hidden="true">↵</span>
               <span id="check-label" data-i18n="checkAnswer">Check answer</span>
+            </button>
+          </div>
+          <div
+            class="fraction-answer-row"
+            id="fraction-answer-row"
+            role="group"
+            aria-label="Fraction answer"
+            data-i18n-aria-label="fractionAnswer"
+            hidden
+          >
+            <label class="fraction-answer-field" for="fraction-numerator">
+              <span data-i18n="numerator">Numerator</span>
+              <input
+                id="fraction-numerator"
+                name="fraction-numerator"
+                type="text"
+                inputmode="none"
+                autocomplete="off"
+                aria-describedby="feedback"
+              />
+            </label>
+            <span class="fraction-divider" aria-hidden="true">/</span>
+            <label class="fraction-answer-field" for="fraction-denominator">
+              <span data-i18n="denominator">Denominator</span>
+              <input
+                id="fraction-denominator"
+                name="fraction-denominator"
+                type="text"
+                inputmode="none"
+                autocomplete="off"
+                aria-describedby="feedback"
+              />
+            </label>
+            <button class="check-button" id="check-fraction-answer" type="submit">
+              <span class="button-icon" aria-hidden="true">↵</span>
+              <span data-i18n="checkAnswer">Check answer</span>
             </button>
           </div>
 
@@ -414,6 +583,7 @@
             <button class="number-key utility-key" id="clear-answer" type="button" aria-label="Clear answer" data-i18n-aria-label="clearAnswer">C</button>
             <button class="number-key" type="button" data-digit="0" aria-label="0">0</button>
             <button class="number-key utility-key" id="delete-digit" type="button" aria-label="Delete last digit" data-i18n-aria-label="deleteLastDigit">⌫</button>
+            <button class="number-key utility-key" id="fraction-separator" type="button" aria-label="Fraction bar" data-i18n-aria-label="fractionSeparator" hidden>/</button>
           </div>
         </form>
 

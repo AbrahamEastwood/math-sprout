@@ -27,6 +27,10 @@ npm test
 npm run build
 ```
 
+## Install on a phone or tablet
+
+Open [Math Sprout](https://abrahameastwood.github.io/math-sprout/) in Chrome on Android and choose **Install app** (or **Add to Home screen**) from the browser menu. On iPhone or iPad, open the site in Safari, tap **Share**, then **Add to Home Screen**. The app shell is available offline after the first visit.
+
 ## Contributing
 
 Contributions are welcome! Start with the [open issues](https://github.com/AbrahamEastwood/math-sprout/issues?q=is%3Aissue+state%3Aopen+no%3Aassignee), or open an issue to discuss a larger change before starting work. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local setup and pull request checklist.
