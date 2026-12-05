@@ -24,6 +24,8 @@ describe("session results helpers", () => {
 
   it("adds a missing answer prompt without duplicating question punctuation", () => {
     expect(formatResultQuestion("4 + 3")).toBe("4 + 3 = ?");
+    expect(formatResultQuestion("_ + 7 = 15")).toBe("_ + 7 = 15");
+    expect(formatResultQuestion("8 + 7 = _")).toBe("8 + 7 = _");
     expect(formatResultQuestion("Color 3/4 of the shape."))
       .toBe("Color 3/4 of the shape.");
   });

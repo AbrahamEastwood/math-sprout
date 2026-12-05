@@ -449,36 +449,42 @@ function saveExerciseSelection() {
   }
 }
 
+function baseOperationKey(operationKey) {
+  return operations[operationKey]?.baseOperation ?? operationKey;
+}
+
 function settingsForOperation(operationKey) {
+  const targetKey = baseOperationKey(operationKey);
   if (
-    operationKey === "fraction" ||
-    operationKey === "shape-fraction" ||
-    operationKey === "colored-fraction" ||
-    operationKey === "object-fraction"
+    targetKey === "fraction" ||
+    targetKey === "shape-fraction" ||
+    targetKey === "colored-fraction" ||
+    targetKey === "object-fraction"
   ) {
     return {};
   }
-  if (operationKey === "multiplication" || operationKey === "division") {
-    return { tables: selectedTables(operationKey) };
+  if (targetKey === "multiplication" || targetKey === "division") {
+    return { tables: selectedTables(targetKey) };
   }
   return Object.fromEntries(
-    Object.entries(limitInputs[operationKey]).map(([key, input]) => [key, input.valueAsNumber]),
+    Object.entries(limitInputs[targetKey]).map(([key, input]) => [key, input.valueAsNumber]),
   );
 }
 
 function operationSettingsAreValid(operationKey) {
+  const targetKey = baseOperationKey(operationKey);
   if (
-    operationKey === "fraction" ||
-    operationKey === "shape-fraction" ||
-    operationKey === "colored-fraction" ||
-    operationKey === "object-fraction"
+    targetKey === "fraction" ||
+    targetKey === "shape-fraction" ||
+    targetKey === "colored-fraction" ||
+    targetKey === "object-fraction"
   ) {
     return true;
   }
-  if (operationKey === "multiplication" || operationKey === "division") {
-    return selectedTables(operationKey).length > 0;
+  if (targetKey === "multiplication" || targetKey === "division") {
+    return selectedTables(targetKey).length > 0;
   }
-  return Object.values(limitInputs[operationKey]).every((input) => input.validity.valid);
+  return Object.values(limitInputs[targetKey]).every((input) => input.validity.valid);
 }
 
 function clearFeedback() {
@@ -645,7 +651,8 @@ function updateSessionControls() {
   backToGroupsButton.textContent = translate("backToGroups");
   backToExercisesButton.textContent = translate("backToExercises");
   Object.entries(operationSettings).forEach(([operationKey, settings]) => {
-    settings.hidden = !selected.includes(operationKey);
+    settings.hidden =
+      !selected.includes(operationKey) && !selected.includes(`missing-${operationKey}`);
     settings.disabled = sessionActive;
   });
   sessionMetrics.hidden = sessionStartedAt === null;
@@ -660,9 +667,15 @@ function createQuestion() {
   }
 
   const selectedOperation = operations[operationKey];
-  const numbers = selectedOperation.makeNumbers(settingsForOperation(operationKey));
   const isShapeFraction = operationKey === "shape-fraction";
   const isColoredFraction = operationKey === "colored-fraction";
+  const isMissingNumber = Boolean(selectedOperation.isMissingNumber);
+  const missingProblem = isMissingNumber
+    ? selectedOperation.makeProblem(settingsForOperation(operationKey))
+    : null;
+  const numbers = isMissingNumber
+    ? null
+    : selectedOperation.makeNumbers(settingsForOperation(operationKey));
   let expectedAnswer;
   if (isShapeFraction) {
     expectedAnswer = translate("shapeFractionPartsAnswer", {
@@ -671,6 +684,8 @@ function createQuestion() {
     });
   } else if (isColoredFraction) {
     expectedAnswer = `${numbers[0]}/${numbers[1]}`;
+  } else if (isMissingNumber) {
+    expectedAnswer = missingProblem.answer;
   } else {
     expectedAnswer = selectedOperation.calculate(...numbers);
   }
@@ -688,6 +703,8 @@ function createQuestion() {
     });
   } else if (isColoredFraction) {
     question = translate("coloredFractionQuestion");
+  } else if (isMissingNumber) {
+    question = missingProblem.question;
   } else {
     question = `${numbers[0]} ${selectedOperation.symbol} ${numbers[1]}`;
   }
@@ -726,15 +743,19 @@ function createQuestion() {
   fractionDenominator.disabled = !isColoredFraction;
   fractionNumerator.classList.remove("answer-correct", "answer-incorrect");
   fractionDenominator.classList.remove("answer-correct", "answer-incorrect");
-  sectionLabel.textContent = translate(
-    isShapeFraction ? "shapeFractionPrompt" : "questionPrompt",
-  );
+  const sectionPromptKey = isShapeFraction
+    ? "shapeFractionPrompt"
+    : isMissingNumber
+      ? "missingNumberPrompt"
+      : "questionPrompt";
+  sectionLabel.dataset.i18n = sectionPromptKey;
+  sectionLabel.textContent = translate(sectionPromptKey);
   sectionLabel.hidden = isColoredFraction;
   fractionExercise.hidden = true;
   fractionSeparatorButton.hidden = true;
   questionText.textContent = isShapeFraction
     ? `${numbers[0]}/${numbers[1]}`
-    : operationKey === "fraction" || isColoredFraction
+    : operationKey === "fraction" || isColoredFraction || isMissingNumber
       ? question
       : `${question} = ?`;
   if (isShapeFraction) {

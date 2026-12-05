@@ -3,7 +3,7 @@ import {
   isValidPracticeTarget,
   TIME_LIMIT_TARGETS_MINUTES,
 } from "./practice/session.js";
-import { EXERCISE_TYPES } from "./exercises/types.js";
+import { EXERCISE_TYPES, LEADERBOARD_EXERCISE_TYPES } from "./exercises/types.js";
 
 import { translations } from "./translations.js";
 
@@ -158,7 +158,7 @@ function getValidLeaderboardEntries(entries, mode) {
     Number.isFinite(entry.elapsedMilliseconds) &&
     entry.elapsedMilliseconds > 0 &&
     isValidPracticeTarget(mode, entry.target) &&
-    (entry.exerciseType == null || EXERCISE_TYPES.includes(entry.exerciseType))
+    (entry.exerciseType == null || LEADERBOARD_EXERCISE_TYPES.includes(entry.exerciseType))
   )).slice(0, 20).map((entry) => ({
     ...entry,
     exerciseType: entry.exerciseType ?? null,
