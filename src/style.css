@@ -708,6 +708,16 @@ h1 {
   opacity: 0;
 }
 
+.missing-operation-option {
+  border-top: 1px solid var(--border-light);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.missing-operation-option + .exercise-settings-group {
+  margin-top: 10px;
+}
+
 .operation-icon {
   width: 30px;
   height: 30px;
@@ -718,6 +728,11 @@ h1 {
   color: var(--primary-soft-text);
   font-size: 1.3rem;
   font-weight: 800;
+}
+
+.missing-operation-icon {
+  font-size: 0.95rem;
+  letter-spacing: -0.04em;
 }
 
 .operation-option:focus-within {

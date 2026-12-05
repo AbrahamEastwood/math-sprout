@@ -11,9 +11,19 @@ describe("exercise menu", () => {
   });
 
   it("returns selected exercises in their menu group order", () => {
-    expect(getSelectedExerciseTypes(["division", "shape-fraction", "addition"])).toEqual([
+    expect(
+      getSelectedExerciseTypes([
+        "division",
+        "missing-addition",
+        "shape-fraction",
+        "addition",
+        "missing-division",
+      ]),
+    ).toEqual([
       "addition",
+      "missing-addition",
       "division",
+      "missing-division",
       "shape-fraction",
     ]);
   });

@@ -25,6 +25,39 @@ export function parseFractionAnswer(numerator, denominator) {
   return `${parsedNumerator}/${parsedDenominator}`;
 }
 
+const MISSING_NUMBER_POSITIONS = ["left", "right", "result"];
+
+export function createMissingNumberProblem(baseOperation, settings, random = Math.random) {
+  const [left, right] = baseOperation.makeNumbers(settings, random);
+  const result = baseOperation.calculate(left, right);
+  const missingPosition = randomChoice(MISSING_NUMBER_POSITIONS, random);
+  const leftText = missingPosition === "left" ? "_" : String(left);
+  const rightText = missingPosition === "right" ? "_" : String(right);
+  const resultText = missingPosition === "result" ? "_" : String(result);
+  const answer =
+    missingPosition === "left"
+      ? left
+      : missingPosition === "right"
+        ? right
+        : result;
+
+  return {
+    question: `${leftText} ${baseOperation.symbol} ${rightText} = ${resultText}`,
+    answer,
+    missingPosition,
+  };
+}
+
+function createMissingNumberOperation(baseOperation) {
+  return {
+    baseOperation,
+    isMissingNumber: true,
+    makeProblem(settings, random = Math.random) {
+      return createMissingNumberProblem(operations[baseOperation], settings, random);
+    },
+  };
+}
+
 export const operations = {
   fraction: {
     makeNumbers({}, random = Math.random) {
@@ -96,4 +129,8 @@ export const operations = {
       return first / second;
     },
   },
+  "missing-addition": createMissingNumberOperation("addition"),
+  "missing-subtraction": createMissingNumberOperation("subtraction"),
+  "missing-multiplication": createMissingNumberOperation("multiplication"),
+  "missing-division": createMissingNumberOperation("division"),
 };

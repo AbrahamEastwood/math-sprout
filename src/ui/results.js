@@ -8,7 +8,8 @@ export function getAverageExerciseTime(results) {
 }
 
 export function formatResultQuestion(questionText) {
-  return /[.!?]$/.test(questionText.trim()) ? questionText : `${questionText} = ?`;
+  const trimmed = questionText.trim();
+  return /[.!?]$/.test(trimmed) || trimmed.includes("=") ? questionText : `${questionText} = ?`;
 }
 
 export function renderSessionResults({

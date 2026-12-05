@@ -1,5 +1,5 @@
 import { isValidPracticeTarget } from "./session.js";
-import { EXERCISE_TYPES } from "../exercises/types.js";
+import { LEADERBOARD_EXERCISE_TYPES } from "../exercises/types.js";
 
 export const LEADERBOARD_LIMIT = 20;
 export const LEADERBOARD_DISPLAY_LIMIT = 10;
@@ -53,7 +53,7 @@ export function createLeaderboardEntries({
   if (
     !sessionEntry ||
     !results.every((result) =>
-      EXERCISE_TYPES.includes(result.exerciseType) &&
+      LEADERBOARD_EXERCISE_TYPES.includes(result.exerciseType) &&
       Number.isFinite(result.duration) &&
       result.duration >= 0
     )

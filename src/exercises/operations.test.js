@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createMissingNumberProblem,
   isShapeFractionCorrect,
   operations,
   parseFractionAnswer,
@@ -98,5 +99,62 @@ describe("exercise operations", () => {
 
     expect(numbers).toEqual([30, 3]);
     expect(operations.division.calculate(...numbers)).toBe(10);
+  });
+
+  it("generates missing-number problems with any operand or result missing", () => {
+    const additionSettings = { maxResult: 20, maxLeft: 10, maxRight: 10 };
+    const sequence = (values) => {
+      let index = 0;
+      return () => values[index++];
+    };
+
+    expect(
+      createMissingNumberProblem(operations.addition, additionSettings, sequence([0.7, 0.6, 0])),
+    ).toEqual({
+      question: "_ + 7 = 15",
+      answer: 8,
+      missingPosition: "left",
+    });
+
+    expect(
+      operations["missing-addition"].makeProblem(additionSettings, sequence([0.7, 0.6, 0.5])),
+    ).toEqual({
+      question: "8 + _ = 15",
+      answer: 7,
+      missingPosition: "right",
+    });
+
+    expect(
+      operations["missing-subtraction"].makeProblem(
+        { maxResult: 10, maxLeft: 20, maxRight: 20 },
+        sequence([0.999, 0.999, 0.999]),
+      ),
+    ).toEqual({
+      question: "20 − 20 = _",
+      answer: 0,
+      missingPosition: "result",
+    });
+
+    expect(
+      operations["missing-multiplication"].makeProblem(
+        { tables: [3, 5] },
+        sequence([0, 0, 0]),
+      ),
+    ).toEqual({
+      question: "_ × 3 = 3",
+      answer: 1,
+      missingPosition: "left",
+    });
+
+    expect(
+      operations["missing-division"].makeProblem(
+        { tables: [2, 3] },
+        sequence([0.999, 0.999, 0.5]),
+      ),
+    ).toEqual({
+      question: "30 ÷ _ = 10",
+      answer: 3,
+      missingPosition: "right",
+    });
   });
 });
