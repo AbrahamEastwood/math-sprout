@@ -230,20 +230,23 @@ h1 {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
 }
 
-.language-label {
-  color: var(--text-secondary);
-  font-weight: 800;
+.language-label,
+#selected-language,
+.language-chevron,
+.high-scores-label {
+  display: none;
 }
 
 .language-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  width: 42px;
   min-height: 42px;
-  padding: 8px 12px;
+  padding: 6px;
   border: 2px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -314,11 +317,12 @@ h1 {
 }
 
 .high-scores-button {
+  width: 42px;
   min-height: 42px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
+  justify-content: center;
+  padding: 6px;
   border: 2px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -363,42 +367,74 @@ h1 {
 }
 
 .username-form label {
-  flex: 0 0 auto;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  font-weight: 800;
+  position: absolute;
 }
 
 .username-row {
   min-width: 0;
   flex: 1;
   display: flex;
+  align-items: center;
   gap: 8px;
+  padding: 4px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.username-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.username-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
 }
 
 #username {
   width: 100%;
   min-width: 0;
-  min-height: 42px;
-  padding: 8px 10px;
-  border: 2px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
+  min-height: 38px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--text);
   font-weight: 700;
 }
 
 #username:focus-visible {
+  outline: 0;
+}
+
+.username-row:focus-within {
   outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .save-username-button,
 .clear-username-button {
-  min-height: 42px;
+  min-height: 38px;
   flex: 0 0 auto;
-  padding: 8px 10px;
+  padding: 6px;
+}
+
+.save-username-button {
+  width: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.save-username-button svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
 }
 
 .save-username-button {
@@ -1176,24 +1212,6 @@ button:disabled {
 @media (max-width: 560px) {
   .app-menu {
     gap: 8px;
-  }
-
-  .language-label,
-  #selected-language,
-  .language-chevron,
-  .high-scores-label {
-    display: none;
-  }
-
-  .language-picker {
-    gap: 0;
-  }
-
-  .language-toggle,
-  .high-scores-button {
-    width: 42px;
-    justify-content: center;
-    padding: 6px;
   }
 
   .username-form {
