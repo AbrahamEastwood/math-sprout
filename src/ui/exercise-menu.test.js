@@ -17,4 +17,13 @@ describe("exercise menu", () => {
       "shape-fraction",
     ]);
   });
+
+  it("limits a practice selection to the chosen exercise group", () => {
+    expect(
+      getSelectedExerciseTypes(
+        ["division", "shape-fraction", "addition"],
+        "fractions",
+      ),
+    ).toEqual(["shape-fraction"]);
+  });
 });

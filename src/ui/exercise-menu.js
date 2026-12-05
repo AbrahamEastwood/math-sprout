@@ -18,9 +18,9 @@ export const EXERCISE_GROUPS = Object.freeze([
   }),
 ]);
 
-export function getSelectedExerciseTypes(selectedExerciseTypes) {
+export function getSelectedExerciseTypes(selectedExerciseTypes, groupId = null) {
   const selected = new Set(selectedExerciseTypes);
-  return EXERCISE_GROUPS.flatMap((group) =>
-    group.exerciseTypes.filter((exerciseType) => selected.has(exerciseType)),
-  );
+  return EXERCISE_GROUPS
+    .filter((group) => groupId === null || group.id === groupId)
+    .flatMap((group) => group.exerciseTypes.filter((exerciseType) => selected.has(exerciseType)));
 }

@@ -47,7 +47,8 @@
             type="button"
             aria-expanded="false"
             aria-controls="language-options"
-            aria-labelledby="language-label selected-language"
+            aria-label="Language"
+            data-i18n-aria-label="languageLabel"
           >
             <img class="language-flag language-flag-hidden" data-selected-language-flag="en" src="assets/flags/uk.png" alt="" />
             <img class="language-flag" data-selected-language-flag="nl-BE" src="assets/flags/belgium.png" alt="" />
@@ -236,8 +237,37 @@
       </dialog>
 
       <section class="exercise" aria-labelledby="question">
+        <section class="menu-step group-step" id="exercise-group-step" aria-labelledby="exercise-group-title">
+          <p class="step-indicator" data-i18n="stepOneOfThree">Step 1 of 3</p>
+          <h2 id="exercise-group-title" data-i18n="chooseExerciseGroup">What would you like to practise?</h2>
+          <div class="exercise-group-choices">
+            <button class="exercise-group-choice" type="button" data-exercise-group-choice="addition-subtraction">
+              <span class="exercise-group-symbol" aria-hidden="true">+ −</span>
+              <span data-i18n="additionSubtractionGroup">Addition & subtraction</span>
+              <span class="exercise-group-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="exercise-group-choice" type="button" data-exercise-group-choice="multiplication-division">
+              <span class="exercise-group-symbol" aria-hidden="true">× ÷</span>
+              <span data-i18n="multiplicationDivisionGroup">Multiplication & division</span>
+              <span class="exercise-group-arrow" aria-hidden="true">›</span>
+            </button>
+            <button class="exercise-group-choice" type="button" data-exercise-group-choice="fractions">
+              <span class="exercise-group-symbol" aria-hidden="true">¼</span>
+              <span data-i18n="fractionsGroup">Fractions</span>
+              <span class="exercise-group-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="menu-step exercise-step" id="exercise-choice-step" aria-labelledby="exercise-step-title" hidden>
+          <div class="menu-step-heading">
+            <p class="step-indicator" data-i18n="stepTwoOfThree">Step 2 of 3</p>
+            <button class="menu-back-button" id="back-to-groups" type="button" data-i18n="backToGroups">‹ Choose another group</button>
+            <h2 id="exercise-step-title" data-i18n="chooseExercises">Choose your exercises</h2>
+            <p data-i18n="chooseMultipleExercises">Choose one or more exercises.</p>
+          </div>
         <fieldset class="operation-picker">
-          <legend data-i18n="chooseExercises">Choose your exercises</legend>
+          <legend class="visually-hidden" data-i18n="chooseExercises">Choose your exercises</legend>
           <div class="exercise-groups">
             <fieldset class="exercise-group" data-exercise-group="addition-subtraction">
               <legend data-i18n="additionSubtractionGroup">Addition & subtraction</legend>
@@ -394,8 +424,17 @@
             </fieldset>
           </div>
         </fieldset>
+          <button class="menu-next-button" id="continue-to-mode" type="button" data-i18n="continueToMode" disabled>Choose practice mode</button>
+        </section>
+
+        <section class="menu-step mode-step" id="practice-mode-step" aria-labelledby="practice-mode-title" hidden>
+          <div class="menu-step-heading">
+            <p class="step-indicator" data-i18n="stepThreeOfThree">Step 3 of 3</p>
+            <button class="menu-back-button" id="back-to-exercises" type="button" data-i18n="backToExercises">‹ Change exercises</button>
+            <h2 id="practice-mode-title" data-i18n="choosePracticeMode">Choose a practice mode</h2>
+          </div>
         <fieldset class="practice-mode-picker" id="practice-mode-picker">
-          <legend data-i18n="practiceMode">Practice mode</legend>
+          <legend class="visually-hidden" data-i18n="practiceMode">Practice mode</legend>
           <div class="practice-mode-options">
             <label>
               <span data-i18n="mode">Mode</span>
@@ -416,6 +455,7 @@
         </fieldset>
 
         <button class="session-button" id="session-toggle" type="button" data-i18n="start">Start</button>
+        </section>
         <progress
           class="session-progress"
           id="session-progress"
@@ -429,7 +469,7 @@
           <p class="score-counter" id="score-counter" aria-live="polite" aria-atomic="true">Score: 0 / 0</p>
           <p class="timer-counter"><span data-i18n="time">Time</span>: <span id="elapsed-time" aria-live="off">00:00</span></p>
         </div>
-        <p class="intro" id="intro" data-i18n="intro">Choose your exercises and a practice mode, then press Start.</p>
+        <p class="intro" id="intro" data-i18n="intro" hidden>Choose your exercises and a practice mode, then press Start.</p>
 
         <p class="section-label" hidden data-i18n="questionPrompt">What is…?</p>
         <p class="question" id="question" aria-live="polite" hidden>0 + 0 = ?</p>

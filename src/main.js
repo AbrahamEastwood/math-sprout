@@ -86,6 +86,15 @@ const coloredFractionShape = document.querySelector("#colored-fraction-shape");
 const deleteDigitButton = document.querySelector("#delete-digit");
 const clearAnswerButton = document.querySelector("#clear-answer");
 const sessionToggleButton = document.querySelector("#session-toggle");
+const exerciseGroupStep = document.querySelector("#exercise-group-step");
+const exerciseChoiceStep = document.querySelector("#exercise-choice-step");
+const practiceModeStep = document.querySelector("#practice-mode-step");
+const exerciseGroupButtons = [...document.querySelectorAll("[data-exercise-group-choice]")];
+const exerciseGroups = [...document.querySelectorAll("[data-exercise-group]")];
+const continueToModeButton = document.querySelector("#continue-to-mode");
+const backToGroupsButton = document.querySelector("#back-to-groups");
+const backToExercisesButton = document.querySelector("#back-to-exercises");
+const exerciseStepTitle = document.querySelector("#exercise-step-title");
 const practiceModePicker = document.querySelector("#practice-mode-picker");
 const practiceModeSelect = document.querySelector("#practice-mode");
 const practiceTargetLabel = document.querySelector("#practice-target-label");
@@ -163,6 +172,8 @@ let currentFeedback = null;
 let activeFractionInput = fractionNumerator;
 let currentUsernameStatus = null;
 let settingsCollapsed = false;
+let menuStep = "group";
+let activeExerciseGroup = null;
 let leaderboards = { "time-limit": [], "exercise-count": [] };
 let leaderboardStorageAvailable = true;
 let activeLeaderboardMode = "time-limit";
@@ -204,6 +215,14 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n-title]").forEach((element) => {
     element.title = translate(element.dataset.i18nTitle);
   });
+  if (activeExerciseGroup) {
+    const activeGroup = exerciseGroups.find(
+      (group) => group.dataset.exerciseGroup === activeExerciseGroup,
+    );
+    exerciseStepTitle.textContent = `${translate("chooseExercises")}: ${
+      translate(activeGroup.querySelector("legend").dataset.i18n)
+    }`;
+  }
   renderPracticeTargetOptions();
   updateLanguagePicker();
   updateThemeModeLabel();
@@ -349,7 +368,29 @@ function selectedOperations() {
     [...operationCheckboxes]
       .filter((checkbox) => checkbox.checked)
       .map((checkbox) => checkbox.value),
+    activeExerciseGroup,
   );
+}
+
+function allSelectedOperations() {
+  return [...operationCheckboxes]
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.value);
+}
+
+function showMenuStep(step, focusTarget = null) {
+  menuStep = step;
+  updateSessionControls();
+  focusTarget?.focus({ preventScroll: true });
+}
+
+function chooseExerciseGroup(groupId) {
+  activeExerciseGroup = groupId;
+  const group = exerciseGroups.find((item) => item.dataset.exerciseGroup === groupId);
+  exerciseStepTitle.textContent = `${translate("chooseExercises")}: ${
+    translate(group.querySelector("legend").dataset.i18n)
+  }`;
+  showMenuStep("exercises", group.querySelector('input[name="operation"]'));
 }
 
 function selectedTables(operationKey) {
@@ -393,7 +434,7 @@ function saveExerciseSelection() {
   }
 
   const selection = {
-    selectedOperations: selectedOperations(),
+    selectedOperations: allSelectedOperations(),
     addition: settingsForOperation("addition"),
     subtraction: settingsForOperation("subtraction"),
     multiplicationTables: selectedTables("multiplication"),
@@ -590,12 +631,19 @@ function updateSessionControls() {
   sessionToggleButton.disabled =
     !sessionActive &&
     (!hasValidPracticeMode || selected.length === 0 || !selected.every(operationSettingsAreValid));
-  practiceModePicker.hidden = settingsCollapsed;
+  exerciseGroupStep.hidden = settingsCollapsed || menuStep !== "group";
+  exerciseChoiceStep.hidden = settingsCollapsed || menuStep !== "exercises";
+  practiceModeStep.hidden = settingsCollapsed || menuStep !== "mode";
   practiceModePicker.disabled = sessionActive;
   practiceTargetLabel.hidden = mode === "" || mode === "free-form";
   practiceTargetSelect.required = !practiceTargetLabel.hidden;
-  operationPicker.hidden = settingsCollapsed;
   operationPicker.disabled = sessionActive;
+  exerciseGroups.forEach((group) => {
+    group.hidden = group.dataset.exerciseGroup !== activeExerciseGroup;
+  });
+  continueToModeButton.disabled = selected.length === 0;
+  backToGroupsButton.textContent = translate("backToGroups");
+  backToExercisesButton.textContent = translate("backToExercises");
   Object.entries(operationSettings).forEach(([operationKey, settings]) => {
     settings.hidden = !selected.includes(operationKey);
     settings.disabled = sessionActive;
@@ -1279,6 +1327,28 @@ operationCheckboxes.forEach((checkbox) => {
     saveExerciseSelection();
     updateSessionControls();
   });
+});
+
+exerciseGroupButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    chooseExerciseGroup(button.dataset.exerciseGroupChoice);
+  });
+});
+backToGroupsButton.addEventListener("click", () => {
+  const activeGroupButton = exerciseGroupButtons.find(
+    (button) => button.dataset.exerciseGroupChoice === activeExerciseGroup,
+  );
+  showMenuStep("group", activeGroupButton);
+});
+backToExercisesButton.addEventListener("click", () => {
+  const activeGroup = exerciseGroups.find(
+    (group) => group.dataset.exerciseGroup === activeExerciseGroup,
+  );
+  showMenuStep("exercises", activeGroup.querySelector('input[name="operation"]'));
+});
+continueToModeButton.addEventListener("click", () => {
+  if (selectedOperations().length === 0) return;
+  showMenuStep("mode", practiceModeSelect);
 });
 
 practiceModeSelect.addEventListener("change", () => {
