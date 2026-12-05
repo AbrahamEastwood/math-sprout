@@ -52,22 +52,32 @@
           >
             <img class="language-flag language-flag-hidden" data-selected-language-flag="en" src="assets/flags/uk.png" alt="" />
             <img class="language-flag" data-selected-language-flag="nl-BE" src="assets/flags/belgium.png" alt="" />
+            <img class="language-flag language-flag-hidden" data-selected-language-flag="nl-NL" src="assets/flags/netherlands.png" alt="" />
             <img class="language-flag language-flag-hidden" data-selected-language-flag="de" src="assets/flags/germany.png" alt="" />
+            <img class="language-flag language-flag-hidden" data-selected-language-flag="fr" src="assets/flags/france.png" alt="" />
             <span id="selected-language">Nederlands</span>
             <span class="language-chevron" aria-hidden="true">⌄</span>
           </button>
           <div class="language-options" id="language-options" role="group" aria-labelledby="language-label" hidden>
-            <button class="language-option" type="button" data-language="en" aria-pressed="false">
-              <img class="language-flag" src="assets/flags/uk.png" alt="" />
-              <span data-i18n="englishLanguage">English</span>
-            </button>
-            <button class="language-option" type="button" data-language="nl-BE" aria-pressed="true">
+            <button class="language-option" type="button" data-language="nl-BE" lang="nl-BE" aria-label="Nederlands (België)" aria-pressed="true">
               <img class="language-flag" src="assets/flags/belgium.png" alt="" />
-              <span data-i18n="dutchLanguage">Nederlands</span>
+              <span>Nederlands</span>
             </button>
-            <button class="language-option" type="button" data-language="de" aria-pressed="false">
+            <button class="language-option" type="button" data-language="nl-NL" lang="nl-NL" aria-label="Nederlands (Nederland)" aria-pressed="false">
+              <img class="language-flag" src="assets/flags/netherlands.png" alt="" />
+              <span>Nederlands</span>
+            </button>
+            <button class="language-option" type="button" data-language="en" lang="en" aria-pressed="false">
+              <img class="language-flag" src="assets/flags/uk.png" alt="" />
+              <span>English</span>
+            </button>
+            <button class="language-option" type="button" data-language="de" lang="de" aria-pressed="false">
               <img class="language-flag" src="assets/flags/germany.png" alt="" />
-              <span data-i18n="germanLanguage">Duits</span>
+              <span>Deutsch</span>
+            </button>
+            <button class="language-option" type="button" data-language="fr" lang="fr" aria-pressed="false">
+              <img class="language-flag" src="assets/flags/france.png" alt="" />
+              <span>Français</span>
             </button>
           </div>
         </div>
