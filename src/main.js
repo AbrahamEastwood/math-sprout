@@ -188,9 +188,13 @@ const exerciseTypeTranslationKeys = {
   "colored-fraction": "coloredShapeFraction",
   "object-fraction": "fractionSets",
   addition: "addition",
+  "missing-addition": "missingAddition",
   subtraction: "subtraction",
+  "missing-subtraction": "missingSubtraction",
   multiplication: "multiplication",
+  "missing-multiplication": "missingMultiplication",
   division: "division",
+  "missing-division": "missingDivision",
 };
 
 function translateExerciseType(exerciseType) {

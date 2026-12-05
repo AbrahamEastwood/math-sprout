@@ -161,6 +161,21 @@ describe("browser storage helpers", () => {
       "time-limit": [entry],
       "exercise-count": [],
     });
+
+    storage.setItem("math-sprout.leaderboards", JSON.stringify({
+      "time-limit": [entry],
+      "exercise-count": [
+        { ...entry, mode: "exercise-count", target: 10, exerciseType: "missing-addition" },
+        { ...entry, mode: "exercise-count", target: 10, exerciseType: "missing-division" },
+      ],
+    }));
+    expect(getStoredLeaderboards(storage)).toEqual({
+      "time-limit": [entry],
+      "exercise-count": [
+        { ...entry, mode: "exercise-count", target: 10, exerciseType: "missing-addition" },
+        { ...entry, mode: "exercise-count", target: 10, exerciseType: "missing-division" },
+      ],
+    });
   });
 
   it("preserves typed entries and keeps older entries with an unavailable type", () => {
