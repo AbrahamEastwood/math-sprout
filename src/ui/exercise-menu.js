@@ -1,11 +1,21 @@
 export const EXERCISE_GROUPS = Object.freeze([
   Object.freeze({
     id: "addition-subtraction",
-    exerciseTypes: Object.freeze(["addition", "subtraction"]),
+    exerciseTypes: Object.freeze([
+      "addition",
+      "missing-addition",
+      "subtraction",
+      "missing-subtraction",
+    ]),
   }),
   Object.freeze({
     id: "multiplication-division",
-    exerciseTypes: Object.freeze(["multiplication", "division"]),
+    exerciseTypes: Object.freeze([
+      "multiplication",
+      "missing-multiplication",
+      "division",
+      "missing-division",
+    ]),
   }),
   Object.freeze({
     id: "fractions",
