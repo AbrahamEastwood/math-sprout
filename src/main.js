@@ -641,6 +641,7 @@ function updateSessionControls() {
   sessionToggleButton.disabled =
     !sessionActive &&
     (!hasValidPracticeMode || selected.length === 0 || !selected.every(operationSettingsAreValid));
+  sessionToggleButton.hidden = !sessionActive && (settingsCollapsed || menuStep !== "mode");
   exerciseGroupStep.hidden = settingsCollapsed || menuStep !== "group";
   exerciseChoiceStep.hidden = settingsCollapsed || menuStep !== "exercises";
   practiceModeStep.hidden = settingsCollapsed || menuStep !== "mode";
